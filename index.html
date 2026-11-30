@@ -776,7 +776,7 @@ function dayGroupName(grp){ return grp.title && grp.title.includes("–") ? grp.
 
 
 // ---- Kven er du + push-varsel: telefonen hugsar personen, og varsel blir slått på automatisk ----
-const VAPID_PUBLIC="BDtXJPqi6SOYk0iDgtENqN0LOdNPgtKP9xg5b_13EH9hQXOvgGiY7HKdLaVRFsvvVWRZWp6YhANVVoe8tFdCDgM";
+const VAPID_PUBLIC="BJyh_QSyvRnkfEhokd5G5nBtT_Ot2UlajHH_G1BjacOBlX-0996vXlU7ZGTa0TW173nPkDg6soVPPNARB3eGPzA";
 const pushOK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 const isStandalone = ()=> (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone===true;
@@ -870,6 +870,7 @@ async function syncPush(announce){
   try{
     const reg=await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();
+    if(sub){ try{ const k=sub.options && sub.options.applicationServerKey; const cur=k ? btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"") : null; if(cur && cur!==VAPID_PUBLIC){ await sub.unsubscribe(); sub=null; } }catch(e){} }   // ny varselnøkkel → meld på på nytt
     if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64urlU8(VAPID_PUBLIC)});
     const j=sub.toJSON(); const file="push/"+st.id+"-"+(await sha10(j.endpoint))+".json";
     if(st.file && st.file!==file) await deleteData(st.file).catch(()=>{});
