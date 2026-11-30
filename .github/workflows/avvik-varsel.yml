@@ -1,0 +1,27 @@
+name: Varsel om nytt avvik
+on:
+  push:
+    paths:
+      - "data/avvik/**"
+permissions:
+  contents: read
+concurrency:
+  group: avvik-varsel
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3.6.7
+      - run: node varsel/avvik.mjs
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
