@@ -1,1 +1,34 @@
-{"einingar":[{"id":"kjol1","namn":"Kjøleskap","type":"kjol","maks":4},{"id":"frys1","namn":"Fryseskap","type":"frys","maks":-18},{"id":"frys2","namn":"Fryseboks","type":"frys","maks":-18}]}
+{
+ "einingar": [
+  {
+   "id": "kjol1",
+   "namn": "Kjøleskap brus",
+   "type": "kjol",
+   "maks": 4
+  },
+  {
+   "id": "frys1",
+   "namn": "Kjøleskap dressing og salat",
+   "type": "kjol",
+   "maks": 4
+  },
+  {
+   "id": "umx3qdjlc",
+   "namn": "Kjølebenk Salatbar & pølser/tining",
+   "type": "kjol",
+   "maks": 4
+  },
+  {
+   "id": "umx3qem2b",
+   "namn": "Fryseskap pommes/kebab",
+   "type": "frys",
+   "maks": -18
+  },
+  {
+   "id": "umx3qf6c8",
+   "namn": "Fryseskap glutenfritt",
+   "type": "frys",
+   "maks": -18
+  }
+ ]
+}
