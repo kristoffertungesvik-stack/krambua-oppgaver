@@ -306,6 +306,87 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
   #report h2{break-after:avoid}
   #report tr{break-inside:avoid}
 }
+/* ---------- I dag v2 ---------- */
+.msg2{display:flex;flex-direction:column;gap:4px;background:var(--cell);border-radius:16px;padding:12px 14px;cursor:pointer;margin-top:-12px;text-align:left;font:inherit;color:var(--ink);border:none;width:100%}
+.msg2 .lbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.msg2 .body{font-size:15px;line-height:1.4;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg2.open .body{display:block;-webkit-line-clamp:unset}
+.msg2 .more2{font-size:14px;font-weight:600;color:var(--accent)}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px;padding:0 16px}
+.ghead h3{margin:0!important;padding:0!important}
+.ghead .cnt{font-size:13px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.donetoggle{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;border:none;background:none;padding:0 16px;margin:0 0 7px;cursor:pointer;color:var(--ink2)}
+.donetoggle h3{margin:0!important;padding:0!important}
+.donetoggle .chev{transition:transform .25s;color:var(--ink3)}
+.donetoggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.task.compact{padding-top:11px;padding-bottom:11px}
+.task.compact .txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.task.compact:not(.is-done) .more{display:none}
+.task.compact .cmt,.task.compact .thumbs{display:none}
+.task.compact.is-done small{display:none}
+.task.compact.is-done .txt b{text-decoration:line-through;text-decoration-color:rgba(60,60,67,.3)}
+.task.compact.viktig:not(.is-done){background:var(--cell)}
+.task.compact.viktig:not(.is-done) .box{border-color:#ff3b30}
+.task.compact .vtag{display:none}
+.task.compact .dtag{display:inline-block;font-size:11px;font-weight:600;color:var(--ink2);background:var(--fill2);padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.alldone{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--cell);border-radius:18px;padding:22px 16px;text-align:center}
+.alldone b{font-size:18px}
+.alldone span{font-size:15px;color:var(--ink2)}
+/* ---------- temperatur, avvik, beredskap ---------- */
+.qcard{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qbtn{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:var(--ink);background:var(--cell);border:none;border-radius:16px;padding:12px;cursor:pointer;min-height:64px}
+.qbtn .qi{font-size:22px;line-height:1}
+.qbtn .qt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qbtn b{font-size:15px}
+.qbtn small{font-size:13px;color:var(--ink2);line-height:1.3}
+.qbtn.todo{box-shadow:inset 0 0 0 1.5px rgba(255,149,0,.55)} .qbtn.todo small{color:#c76a00}
+.qbtn.bad{box-shadow:inset 0 0 0 1.5px rgba(255,59,48,.6)} .qbtn.bad small{color:#d70015;font-weight:600}
+.qbtn.ok small{color:#248a3d}
+.trows{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fill);border-radius:14px;padding:10px 12px}
+.trow .tn{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trow .tn b{font-size:16px}
+.trow .tn small{font-size:12px;color:var(--ink2)}
+.trow .tin{display:flex;align-items:center;gap:3px;flex:none}
+.trow .sgn{font-size:20px;font-weight:600;width:10px;text-align:right}
+.trow input{width:64px;font:inherit;font-size:20px;font-weight:600;text-align:center;padding:8px 4px;border:none;border-radius:10px;background:var(--cell);color:var(--ink);outline:none}
+.trow .deg{font-size:15px;color:var(--ink2)}
+.trow.bad{box-shadow:inset 0 0 0 2px #ff3b30}
+.trow.bad input{color:#d70015}
+.sheet .flab{font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 -6px 4px}
+.sheet select{font:inherit;font-size:17px;padding:12px 14px;border:none;border-radius:14px;background:var(--fill);color:var(--ink);width:100%;outline:none;-webkit-appearance:none;appearance:none}
+.sheet .smsg{margin:0;font-size:14px;color:#d70015;text-align:center;min-height:0}
+.sheet .smsg:empty{display:none}
+.avcard{box-shadow:inset 0 0 0 1.5px rgba(255,149,0,.45)}
+.avlist{display:flex;flex-direction:column;gap:10px}
+.avrow{display:flex;flex-direction:column;gap:6px;background:var(--fill2,rgba(118,118,128,.08));border-radius:14px;padding:12px}
+.avrow.lukka{opacity:.7}
+.avrow p{margin:0!important;color:var(--ink)!important}
+.avtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.avkat{font-weight:700;color:#c76a00}
+.avwhen{color:var(--ink2)}
+.avrow .avtil{font-size:14px;color:var(--ink2)!important}
+.avrow textarea{font:inherit;font-size:15px;padding:10px;border:none;border-radius:10px;background:var(--cell);color:var(--ink);width:100%;box-sizing:border-box}
+.avrow .thumbs{display:flex;gap:6px}.avrow .thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.avlist details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;padding:4px 0}
+.urow{display:flex;gap:6px;align-items:center;margin-top:6px}
+.urow select,.urow input{font:inherit;font-size:15px;padding:8px 10px;border:none;border-radius:10px;background:var(--fill);color:var(--ink)}
+.urow input{width:62px;text-align:center}
+.urow .ulab{font-size:13px;color:var(--ink2)}
+.beredbtn{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#ff453a,#d70015);border:none;border-radius:18px;padding:14px 16px;cursor:pointer}
+.beredbtn .bi{font-size:26px}
+.beredbtn .bt{display:flex;flex-direction:column;gap:2px;flex:1}
+.beredbtn b{font-size:18px}
+.beredbtn small{font-size:14px;opacity:.9}
+.nodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nod{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;border-radius:16px;background:var(--cell);text-decoration:none;color:var(--ink)}
+.nod b{font-size:20px;color:#d70015}
+.nod.big b{font-size:30px}
+.nod span{font-size:13px;color:var(--ink2)}
+.nod:not(.big){grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px}
+.bfield{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:.5px solid var(--sep)}
+.bfield input{font-weight:600!important}
+.bfield .del{align-self:flex-end;font:inherit;font-size:14px;color:#d70015;background:none;border:none;cursor:pointer}
 /* ---------- bestilling ---------- */
 .oform{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--cell);border-radius:16px;padding:12px}
 .scanbtn{display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:12px;padding:0 14px;background:rgba(0,122,255,.10);color:var(--accent);cursor:pointer}
@@ -406,6 +487,33 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
     <div class="row2"><button class="btn ghost" type="button" id="tsClose">Avbryt</button><button class="btn danger" type="button" id="tsUndo">Angre avkryssing</button></div>
   </div>
   <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>
+  <div class="sheet" id="tempSheet" hidden role="dialog" aria-labelledby="tempTitle">
+    <div class="grab"></div>
+    <h2 id="tempTitle">🌡️ Logg temperatur</h2>
+    <p>Les av termometeret og skriv inn talet. Fyll inn dei du har sjekka.</p>
+    <div class="trows" id="tempRows"></div>
+    <div id="tempTiltakWrap" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="flab" style="color:#d70015">For varmt! Kva har du gjort?</p>
+      <textarea id="tempTiltak" rows="2" placeholder="T.d. lukka døra, flytta varene, sjekkar igjen om ein time"></textarea>
+    </div>
+    <p class="smsg" id="tempMsg" role="status"></p>
+    <button class="btn" type="button" id="tempSave">Lagre</button>
+    <button class="btn ghost" type="button" id="tempClose">Avbryt</button>
+  </div>
+  <div class="sheet" id="avvikSheet" hidden role="dialog" aria-labelledby="avTitle">
+    <div class="grab"></div>
+    <h2 id="avTitle">⚠️ Meld avvik</h2>
+    <p>Noko som ikkje er som det skal? Skriv kort – sjefen får beskjed.</p>
+    <p class="flab">Kva gjeld det?</p>
+    <select id="avKat" aria-label="Kategori"></select>
+    <textarea id="avKva" rows="3" placeholder="Kva skjedde? T.d. «Fryseboksen ved kassa piper og viser −9»"></textarea>
+    <textarea id="avTiltak" rows="2" placeholder="Kva har du gjort med det? (valfritt)"></textarea>
+    <div class="photos" id="avPhotos"></div>
+    <input type="file" id="avFile" accept="image/*" multiple hidden>
+    <p class="smsg" id="avMsg" role="status"></p>
+    <button class="btn" type="button" id="avSave">Send</button>
+    <button class="btn ghost" type="button" id="avClose">Avbryt</button>
+  </div>
   <div class="scan" id="scanOv" hidden><video id="scanVideo" playsinline muted></video><div class="frame"></div><p id="scanMsg">Hald strekkoden inni ramma</p><button type="button" class="close" id="scanClose">Avbryt</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sheet" id="nameSheet" hidden role="dialog" aria-labelledby="sheetTitle">
@@ -704,7 +812,7 @@ function render(){
   else note.hidden=true;
 
   const list=$("list"); list.innerHTML="";
-  if(view==="week" && isOwner && TOKEN) list.appendChild(reportCard());
+  if(view==="week" && isOwner && TOKEN){ list.appendChild(avvikCard()); list.appendChild(reportCard()); }
   for(const d of week){
     const isToday = d.date === t.date;
     const sec=document.createElement("section"); sec.className="day"+(isToday?" is-today":""); sec.id="dag-"+d.dow;
@@ -716,8 +824,10 @@ function render(){
     const m=document.createElement("span"); m.className="meta"; m.textContent=`${pretty(d.date)} · ${n}/${all.length}`;
     head.append(h,m); sec.appendChild(head);
     if(isToday && view!=="week"){ const ic=installCard(); if(ic) sec.appendChild(ic); const pc=pushCard(); if(pc) sec.appendChild(pc); }
-    if(isToday && view!=="week"){ const txt=(MELDING===null ? DEFAULT_TIP : MELDING).trim(); if(txt){ const tip=document.createElement("p"); tip.className="tip"+(MELDING!==null && MELDING!==DEFAULT_TIP ? " beskjed" : ""); tip.textContent=txt; sec.appendChild(tip); } }
+    if(isToday && view!=="week"){ const mc=messageCard(); if(mc) sec.appendChild(mc); }
+    if(isToday && view!=="week"){ const qc=quickCard(); if(qc) sec.appendChild(qc); }
     const todayView = isToday && view!=="week";
+    if(todayView){ renderTodayV2(sec, d); list.appendChild(sec); continue; }
     if(hasShifts(d.dow)){
       if(todayView){
         const cv=currentVakt(); const sw=document.createElement("div"); sw.className="vseg"; sw.setAttribute("role","group"); sw.setAttribute("aria-label","Vel vakt");
@@ -746,6 +856,63 @@ function render(){
     }
     }
     list.appendChild(sec);
+  }
+}
+
+
+// ---- I dag v2: «Att å gjere» øvst, «Gjort» samla nedst ----
+let showDone=false;
+function messageCard(){
+  const txt=(MELDING===null ? DEFAULT_TIP : MELDING).trim(); if(!txt) return null;
+  const c=document.createElement("button"); c.type="button"; c.className="msg2"; c.setAttribute("aria-expanded","false");
+  const custom = MELDING!==null && MELDING!==DEFAULT_TIP;
+  c.innerHTML='<span class="lbl">'+(custom?"📌 Beskjed":"Slik brukar du appen")+'</span><span class="body"></span><span class="more2">Les meir</span>';
+  c.querySelector(".body").textContent=txt;
+  c.onclick=()=>{ const o=!c.classList.contains("open"); c.classList.toggle("open",o); c.setAttribute("aria-expanded",String(o)); c.querySelector(".more2").textContent=o?"Vis mindre":"Les meir"; };
+  requestAnimationFrame(()=>{ const b=c.querySelector(".body"); if(b.scrollHeight<=b.clientHeight+2) c.querySelector(".more2").hidden=true; });
+  return c;
+}
+function taskTag(x, shifts){
+  if(x.grp!==DAILY){ const t=(x.grp.title||"").split("–")[0].trim(); return t || "I dag"; }
+  return null;
+}
+function compactRow(x, date, shifts){
+  const el=taskButton(x.task, date, true, taskTag(x, shifts));
+  const b=el.querySelector(".task"); if(b) b.classList.add("compact");
+  return el;
+}
+function renderTodayV2(sec, d){
+  const done=data[d.date]||{};
+  const shifts=hasShifts(d.dow);
+  if(shifts){
+    const cv=currentVakt(); const sw=document.createElement("div"); sw.className="vseg"; sw.setAttribute("role","group"); sw.setAttribute("aria-label","Vel vakt");
+    [["dag","Dagvakt"],["kveld","Kveldsvakt"]].forEach(([k,l])=>{ const bb=document.createElement("button"); bb.type="button"; bb.textContent=l; bb.setAttribute("aria-pressed",String(cv===k)); bb.onclick=()=>setVakt(k); sw.appendChild(bb); });
+    sec.appendChild(sw);
+  }
+  const items=visibleItems(d.dow, true);
+  const todo=items.filter(x=>!done[x.task.id]);
+  const fin=items.filter(x=>done[x.task.id]).sort((a,b)=>(done[b.task.id].tid||0)-(done[a.task.id].tid||0));
+  const sect=(title, arr)=>{ if(!arr.length) return;
+    const g=document.createElement("div"); g.className="group";
+    const hd=document.createElement("div"); hd.className="ghead";
+    const h3=document.createElement("h3"); h3.textContent=title; const cnt=document.createElement("span"); cnt.className="cnt"; cnt.textContent=String(arr.length);
+    hd.append(h3,cnt); g.appendChild(hd); arr.forEach(x=>g.appendChild(compactRow(x, d.date, shifts))); sec.appendChild(g); };
+  if(todo.length){
+    sect("⚠️ Viktig", todo.filter(x=>x.task.viktig));
+    const rest=todo.filter(x=>!x.task.viktig);
+    if(shifts){ sect(vaktLabel(currentVakt()), rest.filter(x=>vaktOf(x.task)!=="alltid")); sect("Heile dagen", rest.filter(x=>vaktOf(x.task)==="alltid")); }
+    else sect("Att å gjere", rest);
+  } else if(items.length){
+    const a=document.createElement("div"); a.className="alldone"; a.innerHTML='<b>Alt er gjort 🎉</b><span>Bra jobba! Alle oppgåvene på denne vakta er kryssa av.</span>'; sec.appendChild(a);
+  }
+  if(fin.length){
+    const g=document.createElement("div"); g.className="group";
+    const tg=document.createElement("button"); tg.type="button"; tg.className="donetoggle"; tg.setAttribute("aria-expanded",String(showDone));
+    tg.innerHTML='<h3>Gjort ('+fin.length+')</h3><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    tg.onclick=()=>{ showDone=!showDone; render(); };
+    g.appendChild(tg);
+    if(showDone) fin.forEach(x=>g.appendChild(compactRow(x, d.date, shifts)));
+    sec.appendChild(g);
   }
 }
 
@@ -1105,7 +1272,7 @@ function findTask(id){ return allTasks().find(t=>t.id===id) || null; }
 function reportCard(){
   const c=document.createElement("div"); c.className="repcard";
   const t=today(); const from=addDays(t.date,-30);
-  c.innerHTML='<b>🧽 Reinhaldslogg til Mattilsynet</b><p>Hent ut alt som er kryssa av som reinhald i ein periode – med dato, kven som gjorde det, klokkeslett, kommentarar og bilete. Kan skrivast ut, lagrast som PDF eller lastast ned til Excel.</p>';
+  c.innerHTML='<b>🧽 Reinhaldslogg til Mattilsynet</b><p>Hent ut alt som er kryssa av som reinhald i ein periode – med dato, kven som gjorde det, klokkeslett, kommentarar og bilete – pluss avvika som er melde. Kan skrivast ut, lagrast som PDF eller lastast ned til Excel.</p>';
   const dates=document.createElement("div"); dates.className="dates";
   const mk=(lbl,val)=>{ const l=document.createElement("label"); l.append(lbl); const i=document.createElement("input"); i.type="date"; i.value=val; i.max=t.date; l.appendChild(i); dates.appendChild(l); return i; };
   const fi=mk("Frå", from), ti=mk("Til", t.date);
@@ -1114,7 +1281,9 @@ function reportCard(){
   const msg=document.createElement("p"); msg.setAttribute("role","status");
   b.onclick=async()=>{ if(!fi.value||!ti.value||fi.value>ti.value){ msg.textContent="Vel ein gyldig periode."; return; }
     b.disabled=true; msg.textContent="Hentar avkryssingar …";
-    try{ const rows=await collectReport(fi.value, ti.value, cb.checked, n=>{ msg.textContent=`Hentar avkryssingar … (${n})`; }); msg.textContent=""; showReport(rows, fi.value, ti.value, cb.checked); }
+    try{ const rows=await collectReport(fi.value, ti.value, cb.checked, n=>{ msg.textContent=`Hentar avkryssingar … (${n})`; }); msg.textContent="Hentar temperaturar og avvik …";
+      let extra=""; try{ const [tl,av]=await Promise.all([TEMP_ON?collectTemps(fi.value,ti.value):Promise.resolve(null), collectAvvik(fi.value,ti.value)]); extra=extraReportHTML(tl,av); }catch(e){}
+      msg.textContent=""; showReport(rows, fi.value, ti.value, cb.checked, extra); }
     catch(e){ msg.textContent="Fekk ikkje henta loggen. Sjekk nettet og prøv igjen."; }
     b.disabled=false; };
   c.append(dates, ck, b, msg); return c;
@@ -1143,7 +1312,7 @@ async function collectReport(from, to, onlyClean, progress){
 function fmtDateLong(d){ const dt=new Date(d+"T12:00:00Z"); const dow=(dt.getUTCDay()+6)%7; return DAYNAMES[dow]+" "+pretty(d); }
 function fmtClock(ms){ return ms ? new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)) : ""; }
 let reportRows=null, reportMeta=null;
-function showReport(rows, from, to, onlyClean){
+function showReport(rows, from, to, onlyClean, extra){
   reportRows=rows; reportMeta={from,to,onlyClean};
   let ov=$("report"); if(ov) ov.remove();
   ov=document.createElement("div"); ov.id="report"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Reinhaldslogg");
@@ -1168,6 +1337,7 @@ function showReport(rows, from, to, onlyClean){
     });
     h+='</tbody></table>';
   }
+  if(extra) h+=extra;
   h+='<p class="rfoot">Krambua Bensin &amp; Storkiosk AS · Reinhaldsplan: sjå IK-mat-permen del C.</p></div>';
   ov.innerHTML=h; document.body.appendChild(ov); ov.scrollTop=0;
   $("rClose").onclick=()=>ov.remove();
@@ -1282,7 +1452,7 @@ async function loadIK(){
   if(IK || ikLoading) return; ikLoading=true;
   try{ const r=await fetch("ik.json?t="+Math.floor(Date.now()/600000),{cache:"no-cache"}); if(r.ok){ IK=await r.json(); store("krambua-ik",JSON.stringify(IK)); } }catch(e){}
   if(!IK){ try{ IK=JSON.parse(load("krambua-ik")||"null"); }catch(e){} }
-  ikLoading=false; ikIndex=null; applyVask();
+  ikLoading=false; ikIndex=null; applyVask(); if(BERED) applyBered(); else if(!beredTried) loadBered();
   if(view==="ik"){ const r=$("ikRoot"); if(r) r.remove(); renderIK(); }
 }
 const IK_STOP=new Set(("kva kor korleis kven kvifor kvar når kan eg me vi du de dei ein ei eit det den dette er var vere vera blir bli vert på i til av og å skal må med for om som har ikkje ikke seg sjølv frå fra få lov gjer gjere gjera hva hvor hvordan hvem hvilken hvilke jeg en et at så da då ho han hen oss meg deg sin si sitt sine kunden kunde viss dersom eller men noko noe nokon noen litt mykje mye ja nei ok bør burde treng trenger lyst gong gang gonger ganger").split(" "));
@@ -1431,7 +1601,9 @@ function renderIK(){
   list.appendChild(root);
   if(!CONTACTS && !contactsTried && TOKEN){ contactsTried=true; loadContacts().then(()=>{ if(view==="ik" && !ikSec){ ikResults(); } }).catch(()=>{}); }
   if(!IK){ const e=document.createElement("p"); e.className="ik-empty"; e.textContent= ikLoading||!navigator.onLine ? "Hentar internkontrollen …" : "Hentar internkontrollen …"; root.appendChild(e); loadIK(); return; }
+  if(ikSec==="beredskap"){ renderBered(root); return; }
   if(ikSec){ renderIKSection(root); return; }
+  root.appendChild(beredCard());
   const sw=document.createElement("form"); sw.className="ik-search"; sw.setAttribute("role","search"); sw.onsubmit=e=>{ e.preventDefault(); const i=$("ikQ"); i && i.blur(); };
   sw.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ikQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Still eit spørsmål eller søk" aria-label="Søk i internkontrollen"><button type="button" class="clr" id="ikClr" aria-label="Tøm søket" hidden>✕</button>';
   root.appendChild(sw);
@@ -1484,7 +1656,7 @@ function ikResults(forced){
     more.onclick=()=>{ more.remove(); IK.faq.filter(f=>!pick.includes(f.q)).forEach(f=>l1.appendChild(ikRowEl("?","q",f.q,"",()=>faqOpen(f)))); };
     l1.appendChild(more); out.appendChild(g1);
     if(CONTACTS && CONTACTS.length) out.appendChild(contactsGroup(CONTACTS, null, "Telefonliste"));
-    IK.permar.filter(p=>p.id!=="vask").forEach(p=>{ const [g,l]=ikGroup(p.namn+" – "+p.tittel.toLowerCase());
+    IK.permar.filter(p=>p.id!=="vask" && p.id!=="beredskap").forEach(p=>{ const [g,l]=ikGroup(p.namn+" – "+p.tittel.toLowerCase());
       p.bolkar.forEach(s=>l.appendChild(ikRowEl(s.b, p.id==="mat"?"":p.id, s.tittel, s.intro, ()=>openSec(s.id)))); out.appendChild(g); });
     const n=document.createElement("p"); n.className="status"; n.textContent="Henta frå IK-mat-permen og internkontrollpermen for sal. Ved tvil: spør Kristoffer."; out.appendChild(n);
     return;
@@ -1532,6 +1704,8 @@ loadIK();
 
 // ---- Ting me må bestilla: data/bestilling.json ----
 let orders = [], ordersSha = null, ordersEtag = null, ordersBusy = false;
+const ORDER_KEEP = 5*864e5;   // varer som er kryssa av som bestilte, forsvinn 5 dagar etter at dei vart bestilte
+const orderExpired = o => !!(o.bestilt && (o.bestilt.tid||0) < Date.now() - ORDER_KEEP);
 async function loadOrders(){
   const h = headers(ordersEtag ? {"If-None-Match":ordersEtag} : {});
   const r = await fetch(API+"bestilling.json"+(ordersEtag?"":"?t="+Date.now()), {headers:h, cache:"no-store"});
@@ -1539,7 +1713,7 @@ async function loadOrders(){
   if(r.status===404){ const ch = orders.length>0; orders=[]; ordersSha=null; ordersEtag=null; return ch; }
   if(!r.ok) return false;
   ordersEtag = r.headers.get("ETag"); const j = await r.json(); ordersSha = j.sha;
-  try{ orders = JSON.parse(b64dec(j.content)).items || []; }catch(e){ orders = []; }
+  try{ orders = (JSON.parse(b64dec(j.content)).items || []).filter(o=>!orderExpired(o)); }catch(e){ orders = []; }
   return true;
 }
 function updateBadge(){ const n=orders.filter(o=>!o.bestilt).length; const b=$("oBadge"); b.textContent=n; b.hidden=!n; }
@@ -1548,8 +1722,7 @@ async function changeOrders(fn, msgText){
   try{
     for(let attempt=0; attempt<4; attempt++){
       ordersEtag = null; await loadOrders();
-      const cutoff = Date.now() - 14*864e5;   // bestilte ting forsvinn etter 14 dagar
-      const next = fn(JSON.parse(JSON.stringify(orders))).filter(o=>!(o.bestilt && o.bestilt.tid < cutoff));
+      const next = fn(JSON.parse(JSON.stringify(orders))).filter(o=>!orderExpired(o));
       const body = {message: msgText, content: b64enc(JSON.stringify({items:next}, null, 1))}; if(ordersSha) body.sha = ordersSha;
       const r = await fetch(API+"bestilling.json", {method:"PUT", headers:headers({"Content-Type":"application/json"}), body:JSON.stringify(body)});
       if(r.ok){ const j=await r.json(); ordersSha=j.content.sha; ordersEtag=null; orders=next; $("status").textContent="Lagra"; return true; }
@@ -1817,6 +1990,7 @@ function renderEditor(){
     box.appendChild(add); list.appendChild(box);
   }
   list.appendChild(contactEditor());
+  if(TEMP_ON) list.appendChild(unitEditor());
   const bar=document.createElement("div"); bar.className="ed-bar";
   const save=document.createElement("button"); save.type="button"; save.className="btn"; save.textContent="Lagre endringar";
   const cancel=document.createElement("button"); cancel.type="button"; cancel.className="btn ghost"; cancel.textContent="Avbryt";
@@ -1967,7 +2141,345 @@ $("tsUndo").onclick = ()=>{
   const {date, task} = ts; hideEl($("taskSheet")); ts=null; setTask(date, task.id, null);
 };
 $("tsClose").onclick = ()=>{ hideEl($("taskSheet")); ts=null; };
-$("scrim").onclick = ()=>{ if(!$("taskSheet").hidden){ hideEl($("taskSheet")); ts=null; } else closeSheet(); };
+$("scrim").onclick = ()=>{ if(!$("taskSheet").hidden){ hideEl($("taskSheet")); ts=null; } else if(!$("tempSheet").hidden){ hideEl($("tempSheet")); } else if(!$("avvikSheet").hidden){ hideEl($("avvikSheet")); } else closeSheet(); };
+
+// ==== Felles: les-endre-skriv av JSON-filer i data/ ====
+async function getJSON(path){
+  const r=await fetch(API+path+"?t="+Date.now(),{headers:headers(),cache:"no-store"});
+  if(r.status===404) return {obj:null, sha:null};
+  if(!r.ok) throw new Error("http "+r.status);
+  const j=await r.json(); let obj=null; try{ obj=JSON.parse(b64dec(j.content)); }catch(e){}
+  return {obj, sha:j.sha};
+}
+async function putJSON(path, mutate, msg){
+  for(let a=0;a<5;a++){
+    const {obj,sha}=await getJSON(path);
+    const next=mutate(obj ? JSON.parse(JSON.stringify(obj)) : null);
+    const body={message:msg, content:b64enc(JSON.stringify(next,null,1))}; if(sha) body.sha=sha;
+    const r=await fetch(API+path,{method:"PUT",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify(body)});
+    if(r.ok) return next;
+    if(r.status===409||r.status===422){ await new Promise(res=>setTimeout(res,300+Math.random()*700)); continue; }
+    throw new Error("http "+r.status);
+  }
+  throw new Error("konflikt");
+}
+async function listDir(dir){
+  const r=await fetch(API+dir+"?t="+Date.now(),{headers:headers(),cache:"no-store"});
+  if(r.status===404) return [];
+  if(!r.ok) throw new Error("http "+r.status);
+  const j=await r.json(); return Array.isArray(j) ? j.map(x=>x.name) : [];
+}
+async function getRaw(path){
+  const r=await fetch(API+path+"?t="+Date.now(),{headers:headers({"Accept":"application/vnd.github.raw"}),cache:"no-store"});
+  if(!r.ok) return null; try{ return await r.json(); }catch(e){ return null; }
+}
+async function mapLimit(arr, n, fn){ const out=new Array(arr.length); let i=0; await Promise.all(Array.from({length:Math.min(n,arr.length||1)},async()=>{ while(i<arr.length){ const k=i++; out[k]=await fn(arr[k]); } })); return out; }
+function nowHM(){ return new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()); }
+
+// ==== Temperaturlogg ====
+const TEMP_ON=false;   // temperaturlogg er slått av i hovudappen
+const DEFAULT_UNITS=[{id:"kjol1",namn:"Kjøleskap",type:"kjol",maks:4},{id:"frys1",namn:"Fryseskap",type:"frys",maks:-18}];
+let UNITS=null, TEMPLOG=null, tempMonth=null, tempLoading=false;
+function tempPath(month){ return "temp/"+month+".json"; }
+async function loadTemp(force){
+  if(tempLoading) return; tempLoading=true;
+  try{
+    if(!UNITS || force){ const u=await getRaw("temp-einingar.json"); UNITS=(u && u.einingar && u.einingar.length) ? u.einingar : DEFAULT_UNITS.slice(); }
+    const m=today().date.slice(0,7);
+    const l=await getRaw(tempPath(m)); TEMPLOG=(l && l.logg) || []; tempMonth=m;
+  }catch(e){} finally{ tempLoading=false; }
+  if(view==="today") render();
+}
+function tempToday(){
+  const d=today().date; const by={};
+  (TEMPLOG||[]).filter(x=>x.dato===d).forEach(x=>{ if(!by[x.eining] || by[x.eining].tid<x.tid) by[x.eining]=x; });
+  return by;
+}
+function tempStatus(){
+  if(!UNITS || !TEMPLOG) return null;
+  const by=tempToday(); const missing=UNITS.filter(u=>!by[u.id]); const bad=UNITS.filter(u=>by[u.id] && !by[u.id].ok);
+  const last=Object.values(by).sort((a,b)=>b.tid-a.tid)[0];
+  return {missing, bad, last};
+}
+function fmtTemp(v){ return (v>0?"+":"")+String(v).replace(".",",")+" °C"; }
+let tsTemp=null;
+function openTempSheet(){
+  if(!UNITS) return;
+  const box=$("tempRows"); box.innerHTML=""; const by=tempToday();
+  tsTemp={};
+  UNITS.forEach(u=>{
+    const row=document.createElement("label"); row.className="trow";
+    const nm=document.createElement("span"); nm.className="tn"; nm.innerHTML='<b>'+esc(u.namn)+'</b><small>'+(u.type==="frys"?"Skal vere "+fmtTemp(u.maks)+" eller kaldare":"Maks "+fmtTemp(u.maks))+(by[u.id]?" · sist "+fmtTemp(by[u.id].verdi)+" kl. "+fmtClock(by[u.id].tid):"")+'</small>';
+    const wrap=document.createElement("span"); wrap.className="tin";
+    const sign=document.createElement("span"); sign.className="sgn"; sign.textContent=u.type==="frys"?"−":"";
+    const inp=document.createElement("input"); inp.type="text"; inp.inputMode="decimal"; inp.autocomplete="off"; inp.placeholder=u.type==="frys"?"18":"3"; inp.setAttribute("aria-label","Temperatur "+u.namn);
+    const deg=document.createElement("span"); deg.className="deg"; deg.textContent="°C";
+    inp.oninput=()=>{ tempCheck(); };
+    wrap.append(sign,inp,deg); row.append(nm,wrap); box.appendChild(row);
+    tsTemp[u.id]={u,inp};
+  });
+  $("tempTiltakWrap").hidden=true; $("tempTiltak").value=""; $("tempMsg").textContent=""; $("tempSave").disabled=false;
+  showEl($("tempSheet"));
+  setTimeout(()=>{ const f=box.querySelector("input"); f && f.focus(); },350);
+}
+function readTemp(u, raw){
+  let s=String(raw||"").trim().replace(",",".").replace(/[−–]/g,"-"); if(!s) return null;
+  let v=parseFloat(s); if(isNaN(v)) return NaN;
+  if(u.type==="frys") v=-Math.abs(v);
+  return Math.round(v*10)/10;
+}
+function tempCheck(){
+  let anyBad=false;
+  Object.values(tsTemp||{}).forEach(({u,inp})=>{ const v=readTemp(u,inp.value); const bad = v!==null && !isNaN(v) && v>u.maks; inp.closest(".trow").classList.toggle("bad",bad); if(bad) anyBad=true; });
+  $("tempTiltakWrap").hidden=!anyBad; return anyBad;
+}
+$("tempClose").onclick=()=>hideEl($("tempSheet"));
+$("tempSave").onclick=async()=>{
+  const namn=nameInput.value.trim(); if(!namn){ hideEl($("tempSheet")); setTimeout(()=>openSheet(),300); return; }
+  const vals=[]; let err=false;
+  Object.values(tsTemp).forEach(({u,inp})=>{ const v=readTemp(u,inp.value); if(v===null) return; if(isNaN(v)){ err=true; return; } vals.push({u,v}); });
+  if(err){ $("tempMsg").textContent="Skriv berre tal, t.d. 3 eller 3,5."; return; }
+  if(!vals.length){ $("tempMsg").textContent="Skriv inn minst éin temperatur."; return; }
+  const bad=vals.filter(x=>x.v>x.u.maks); const tiltak=$("tempTiltak").value.trim();
+  if(bad.length && !tiltak){ $("tempMsg").textContent="Temperaturen er for høg. Skriv kort kva du har gjort."; $("tempTiltak").focus(); return; }
+  const t=today().date, ms=Date.now();
+  const entries=vals.map(({u,v})=>({dato:t, tid:ms, eining:u.id, namn:u.namn, verdi:v, maks:u.maks, ok:v<=u.maks, av:namn, ...(v>u.maks && tiltak ? {tiltak} : {})}));
+  $("tempSave").disabled=true; $("tempMsg").textContent="Lagrar …";
+  try{
+    const m=t.slice(0,7);
+    const next=await putJSON(tempPath(m), o=>{ const l=(o&&o.logg)||[]; return {logg:l.concat(entries)}; }, "Temperatur: "+entries.map(e=>e.namn+" "+fmtTemp(e.verdi)).join(", "));
+    TEMPLOG=next.logg; tempMonth=m;
+    for(const b of bad){ await saveAvvik({kategori:"Temperatur", kva:`${b.u.namn} var ${fmtTemp(b.v)} (grense ${fmtTemp(b.u.maks)}).`, tiltak, bilete:[], kjelde:"temperatur"}); }
+    hideEl($("tempSheet")); toast(bad.length ? "Lagra – avvik er meldt til sjefen" : "Temperatur lagra ✓"); render();
+  }catch(e){ $("tempMsg").textContent="Fekk ikkje lagra. Sjekk nettet og prøv igjen."; $("tempSave").disabled=false; }
+};
+
+// ==== Avvik ====
+const AVVIK_KAT=["Temperatur","Mat og hygiene","Reinhald","Utstyr / teknisk","Tobakk, legemiddel, energidrikk","Kunde / sal","Skade på person","Anna"];
+let avAdd=[], AVVIK=null, avvikLoading=false;
+function openAvvikSheet(){
+  const sel=$("avKat"); if(!sel.options.length) AVVIK_KAT.forEach(k=>{ const o=document.createElement("option"); o.value=k; o.textContent=k; sel.appendChild(o); });
+  sel.value="Mat og hygiene"; $("avKva").value=""; $("avTiltak").value=""; $("avMsg").textContent=""; $("avSave").disabled=false; avAdd=[]; renderAvPhotos();
+  showEl($("avvikSheet")); setTimeout(()=>$("avKva").focus(),350);
+}
+function renderAvPhotos(){
+  const box=$("avPhotos"); box.innerHTML="";
+  avAdd.forEach((u,i)=>{ const w=document.createElement("div"); w.className="ph"; const im=document.createElement("img"); im.src=u; im.alt="Bilete"; const x=document.createElement("button"); x.type="button"; x.textContent="✕"; x.setAttribute("aria-label","Fjern bilete"); x.onclick=()=>{ avAdd.splice(i,1); renderAvPhotos(); }; w.append(im,x); box.appendChild(w); });
+  if(avAdd.length<3){ const a=document.createElement("button"); a.type="button"; a.className="addph"; a.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg><span>Bilete</span>'; a.onclick=()=>$("avFile").click(); box.appendChild(a); }
+}
+$("avFile").addEventListener("change", async e=>{ const files=[...e.target.files]; e.target.value=""; for(const f of files){ if(avAdd.length>=3) break; try{ avAdd.push(await shrink(f)); }catch(err){ $("avMsg").textContent="Klarte ikkje lese biletet."; } } renderAvPhotos(); });
+$("avClose").onclick=()=>hideEl($("avvikSheet"));
+async function saveAvvik(a){
+  const t=today().date, ms=Date.now(); const id=t+"-"+ms.toString(36);
+  const rec={id, dato:t, tid:ms, namn:nameInput.value.trim(), kategori:a.kategori, kva:a.kva, tiltak:a.tiltak||"", bilete:a.bilete||[], status:"open", ...(a.kjelde?{kjelde:a.kjelde}:{})};
+  const r=await fetch(API+"avvik/"+id+".json",{method:"PUT",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({message:"Avvik: "+a.kategori, content:b64enc(JSON.stringify(rec,null,1))})});
+  if(!r.ok) throw new Error("http "+r.status);
+  if(AVVIK) AVVIK.unshift(rec);
+  return rec;
+}
+$("avSave").onclick=async()=>{
+  const namn=nameInput.value.trim(); if(!namn){ hideEl($("avvikSheet")); setTimeout(()=>openSheet(),300); return; }
+  const kva=$("avKva").value.trim(); if(!kva){ $("avMsg").textContent="Skriv kort kva som skjedde."; $("avKva").focus(); return; }
+  $("avSave").disabled=true;
+  try{
+    const paths=[]; const t=today().date;
+    for(let i=0;i<avAdd.length;i++){ $("avMsg").textContent=`Lastar opp bilete ${i+1} av ${avAdd.length} …`; paths.push(await uploadImg(t, "avvik", avAdd[i], i)); }
+    $("avMsg").textContent="Sender …";
+    await saveAvvik({kategori:$("avKat").value, kva, tiltak:$("avTiltak").value.trim(), bilete:paths});
+    hideEl($("avvikSheet")); toast("Avviket er meldt. Takk! 👍"); render();
+  }catch(e){ $("avMsg").textContent="Fekk ikkje sendt. Sjekk nettet og prøv igjen."; $("avSave").disabled=false; }
+};
+async function loadAvvik(days){
+  if(avvikLoading) return AVVIK; avvikLoading=true;
+  try{
+    const from=addDays(today().date,-(days||120));
+    const names=(await listDir("avvik")).filter(n=>/^\d{4}-\d{2}-\d{2}-.+\.json$/.test(n) && n.slice(0,10)>=from);
+    const recs=await mapLimit(names,6,n=>getRaw("avvik/"+n));
+    AVVIK=recs.filter(Boolean).sort((a,b)=>b.tid-a.tid);
+  }catch(e){ AVVIK=AVVIK||[]; } finally{ avvikLoading=false; }
+  return AVVIK;
+}
+async function closeAvvik(rec, kommentar){
+  const next=await putJSON("avvik/"+rec.id+".json", o=>Object.assign(o||rec,{status:"lukka", lukka:{namn:nameInput.value.trim()||"Sjefen", tid:Date.now(), kommentar}}), "Avvik lukka: "+rec.kategori);
+  const i=AVVIK.findIndex(x=>x.id===rec.id); if(i>=0) AVVIK[i]=next; return next;
+}
+function fmtWhenShort(ms){ const d=new Date(ms); const dd=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,day:"numeric",month:"numeric"}).format(d).replace("/","."); return dd+". kl. "+fmtClock(ms); }
+
+// Kortet på «I dag»: temperatur + meld avvik
+function quickCard(){
+  if(!TOKEN) return null;
+  const c=document.createElement("div"); c.className="qcard";
+  if(!TEMP_ON){ c.style.gridTemplateColumns="1fr"; const ab=document.createElement("button"); ab.type="button"; ab.className="qbtn"; ab.innerHTML='<span class="qi">⚠️</span><span class="qt"><b>Meld avvik</b><small>Noko som ikkje er som det skal? Trykk her</small></span>'; ab.onclick=openAvvikSheet; c.appendChild(ab); return c; }
+  if(!UNITS || !TEMPLOG || tempMonth!==today().date.slice(0,7)){ loadTemp(); }
+  const st=tempStatus();
+  const tb=document.createElement("button"); tb.type="button"; tb.className="qbtn";
+  let cls="", line="Hentar …";
+  if(st){ if(st.bad.length){ cls="bad"; line="For varm: "+st.bad.map(u=>u.namn).join(", "); } else if(st.missing.length){ cls="todo"; line=st.missing.length===UNITS.length?"Ikkje logga i dag":"Manglar: "+st.missing.map(u=>u.namn).join(", "); } else { cls="ok"; line="Logga kl. "+fmtClock(st.last.tid)+" ✓"; } }
+  if(cls) tb.classList.add(cls); tb.innerHTML='<span class="qi">🌡️</span><span class="qt"><b>Temperatur</b><small>'+esc(line)+'</small></span>';
+  tb.onclick=()=>{ if(UNITS) openTempSheet(); };
+  const ab=document.createElement("button"); ab.type="button"; ab.className="qbtn"; ab.innerHTML='<span class="qi">⚠️</span><span class="qt"><b>Meld avvik</b><small>Noko som ikkje er som det skal</small></span>';
+  ab.onclick=openAvvikSheet;
+  c.append(tb,ab);
+  return c;
+}
+
+// Sjefen: avvik i Oversikt
+function avvikCard(){
+  const c=document.createElement("div"); c.className="repcard avcard";
+  c.innerHTML='<b>⚠️ Avvik</b>';
+  const body=document.createElement("div"); body.className="avlist"; c.appendChild(body);
+  const draw=()=>{
+    body.innerHTML="";
+    if(!AVVIK){ body.innerHTML='<p>Hentar avvik …</p>'; return; }
+    const open=AVVIK.filter(a=>a.status!=="lukka"), closed=AVVIK.filter(a=>a.status==="lukka");
+    if(!open.length){ const p=document.createElement("p"); p.textContent= closed.length ? "Ingen opne avvik. 👍" : "Ingen avvik er melde."; body.appendChild(p); }
+    open.forEach(a=>body.appendChild(avvikRow(a, draw)));
+    if(closed.length){ const d=document.createElement("details"); const s=document.createElement("summary"); s.textContent="Lukka avvik ("+closed.length+")"; d.appendChild(s); closed.slice(0,30).forEach(a=>d.appendChild(avvikRow(a, draw))); body.appendChild(d); }
+  };
+  if(!AVVIK){ loadAvvik().then(draw); } draw();
+  return c;
+}
+function avvikRow(a, redraw){
+  const r=document.createElement("div"); r.className="avrow"+(a.status==="lukka"?" lukka":"");
+  let h='<div class="avtop"><span class="avkat">'+esc(a.kategori)+'</span><span class="avwhen">'+esc(fmtWhenShort(a.tid))+' · '+esc(a.namn||"")+'</span></div><p class="avkva">'+esc(a.kva)+'</p>';
+  if(a.tiltak) h+='<p class="avtil"><b>Gjort:</b> '+esc(a.tiltak)+'</p>';
+  if(a.bilete && a.bilete.length) h+='<div class="thumbs">'+a.bilete.map(p=>'<img src="'+esc(imgUrl(p))+'" alt="Bilete">').join("")+'</div>';
+  if(a.status==="lukka" && a.lukka) h+='<p class="avtil"><b>Lukka</b> '+esc(fmtWhenShort(a.lukka.tid))+(a.lukka.kommentar?': '+esc(a.lukka.kommentar):'')+'</p>';
+  r.innerHTML=h;
+  r.querySelectorAll(".thumbs img").forEach(im=>im.onclick=()=>{ $("lbImg").src=im.src; $("lightbox").hidden=false; });
+  if(a.status!=="lukka"){
+    const b=document.createElement("button"); b.type="button"; b.className="btn ghost"; b.textContent="Lukk avvik";
+    b.onclick=()=>{
+      b.remove(); const ta=document.createElement("textarea"); ta.rows=2; ta.placeholder="Kva er gjort for å unngå at det skjer igjen? (valfritt)"; const ok=document.createElement("button"); ok.type="button"; ok.className="btn"; ok.textContent="Lagre og lukk";
+      ok.onclick=async()=>{ ok.disabled=true; ok.textContent="Lagrar …"; try{ await closeAvvik(a, ta.value.trim()); redraw(); toast("Avvik lukka"); }catch(e){ ok.disabled=false; ok.textContent="Prøv igjen"; } };
+      r.append(ta, ok); ta.focus();
+    };
+    r.appendChild(b);
+  }
+  return r;
+}
+
+// Rapport: temperatur og avvik i perioden
+async function collectTemps(from, to){
+  const months=[]; let m=from.slice(0,7); while(m<=to.slice(0,7)){ months.push(m); const [y,mm]=m.split("-").map(Number); m=(mm===12? (y+1)+"-01" : y+"-"+String(mm+1).padStart(2,"0")); }
+  const logs=await mapLimit(months,4,mo=>getRaw(tempPath(mo)));
+  return logs.filter(Boolean).flatMap(l=>l.logg||[]).filter(x=>x.dato>=from && x.dato<=to).sort((a,b)=>a.tid-b.tid);
+}
+async function collectAvvik(from, to){
+  const names=(await listDir("avvik")).filter(n=>n.slice(0,10)>=from && n.slice(0,10)<=to);
+  return (await mapLimit(names,6,n=>getRaw("avvik/"+n))).filter(Boolean).sort((a,b)=>a.tid-b.tid);
+}
+function extraReportHTML(temps, avs){
+  let h='';
+  if(temps){ h+='<h2>Temperaturlogg</h2>';
+  if(!temps.length) h+='<p class="rnone">Ingen temperaturar er logga i appen i denne perioden.</p>';
+  else{ h+='<table><thead><tr><th>Dato</th><th>Kl.</th><th>Eining</th><th>Temp.</th><th>Grense</th><th>Logga av</th><th>Merknad</th></tr></thead><tbody>';
+    temps.forEach(x=>{ h+='<tr'+(x.ok?'':' style="background:#fff1f0"')+'><td>'+esc(x.dato.split("-").reverse().join("."))+'</td><td>'+esc(fmtClock(x.tid))+'</td><td>'+esc(x.namn)+'</td><td class="n">'+esc(fmtTemp(x.verdi))+'</td><td class="n">'+esc(fmtTemp(x.maks))+'</td><td>'+esc(x.av||"")+'</td><td>'+(x.ok?'OK':'<b>For høg</b>'+(x.tiltak?' – '+esc(x.tiltak):''))+'</td></tr>'; });
+    h+='</tbody></table>'; } }
+  h+='<h2>Avvik</h2>';
+  if(!avs.length) h+='<p class="rnone">Ingen avvik er melde i denne perioden.</p>';
+  else{ h+='<table><thead><tr><th>Dato</th><th>Kategori</th><th>Kva skjedde</th><th>Strakstiltak</th><th>Status</th></tr></thead><tbody>';
+    avs.forEach(a=>{ h+='<tr><td>'+esc(a.dato.split("-").reverse().join("."))+'<br>'+esc(fmtClock(a.tid))+'<br>'+esc(a.namn||"")+'</td><td>'+esc(a.kategori)+'</td><td>'+esc(a.kva)+'</td><td>'+esc(a.tiltak||"")+'</td><td>'+(a.status==="lukka"&&a.lukka?'Lukka '+esc(a.lukka.dato||fmtWhenShort(a.lukka.tid))+(a.lukka.kommentar?': '+esc(a.lukka.kommentar):''):'<b>Open</b>')+'</td></tr>'; });
+    h+='</tbody></table>'; }
+  return h;
+}
+
+// Sjefen: temperatur-einingar i Rediger
+let unitDraft=null;
+function unitEditor(){
+  const box=document.createElement("section"); box.className="ed-day"; box.id="unitEditor";
+  const h=document.createElement("h2"); h.textContent="Temperatur – kjøl og frys"; box.appendChild(h);
+  const p=document.createElement("p"); p.className="sub"; p.style.margin="0 4px"; p.textContent="Eitt felt per kjøleskap eller fryseskap som skal loggast kvar dag. Grensa avgjer når det blir avvik."; box.appendChild(p);
+  if(!UNITS){ loadTemp().then(()=>{ const o=$("unitEditor"); if(o) o.replaceWith(unitEditor()); }); return box; }
+  if(!unitDraft) unitDraft=UNITS.map(u=>({...u}));
+  const rer=()=>{ const o=$("unitEditor"); if(o) o.replaceWith(unitEditor()); };
+  unitDraft.forEach((u,i)=>{
+    const row=document.createElement("div"); row.className="ed-row";
+    const f=document.createElement("div"); f.className="f";
+    const n=document.createElement("input"); n.type="text"; n.value=u.namn; n.placeholder="Namn, t.d. Kjøleskap brus"; n.oninput=()=>{ u.namn=n.value; };
+    const line=document.createElement("div"); line.className="urow";
+    const sel=document.createElement("select"); [["kjol","Kjøleskap"],["frys","Fryseskap"]].forEach(([v,t])=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; if(u.type===v) o.selected=true; sel.appendChild(o); });
+    const mx=document.createElement("input"); mx.type="text"; mx.inputMode="decimal"; mx.value=String(u.maks).replace(".",","); mx.setAttribute("aria-label","Grense");
+    const lab=document.createElement("span"); lab.className="ulab"; lab.textContent=u.type==="frys"?"°C eller kaldare":"°C maks";
+    sel.onchange=()=>{ u.type=sel.value; if(u.type==="frys" && u.maks>-10){ u.maks=-18; mx.value="-18"; } if(u.type==="kjol" && u.maks<-5){ u.maks=4; mx.value="4"; } lab.textContent=u.type==="frys"?"°C eller kaldare":"°C maks"; };
+    mx.oninput=()=>{ const v=parseFloat(mx.value.replace(",",".").replace(/[−–]/g,"-")); if(!isNaN(v)) u.maks=v; };
+    line.append(sel,mx,lab); f.append(n,line);
+    const acts=document.createElement("div"); acts.className="acts";
+    const del=document.createElement("button"); del.type="button"; del.textContent="✕"; del.setAttribute("aria-label","Slett"); del.onclick=()=>{ unitDraft.splice(i,1); rer(); };
+    acts.appendChild(del); row.append(f,acts); box.appendChild(row);
+  });
+  const add=document.createElement("button"); add.type="button"; add.className="btn ghost"; add.textContent="+ Legg til"; add.onclick=()=>{ unitDraft.push({id:"u"+Date.now().toString(36), namn:"", type:"kjol", maks:4}); rer(); };
+  const save=document.createElement("button"); save.type="button"; save.className="btn"; save.textContent="Lagre einingane";
+  const msg=document.createElement("p"); msg.className="sub"; msg.style.margin="0 4px"; msg.setAttribute("role","status");
+  save.onclick=async()=>{ const clean=unitDraft.map(u=>({id:u.id, namn:(u.namn||"").trim(), type:u.type, maks:Number(u.maks)})).filter(u=>u.namn && !isNaN(u.maks));
+    if(!clean.length){ msg.textContent="Legg inn minst éi eining."; return; }
+    save.disabled=true; msg.textContent="Lagrar …";
+    try{ await putJSON("temp-einingar.json", ()=>({einingar:clean}), "Temperatur-einingar endra"); UNITS=clean; unitDraft=clean.map(u=>({...u})); msg.textContent="Lagra."; }catch(e){ msg.textContent="Fekk ikkje lagra. Prøv igjen."; }
+    save.disabled=false; };
+  const btns=document.createElement("div"); btns.style.cssText="display:flex;gap:8px;flex-wrap:wrap"; btns.append(add,save);
+  box.append(btns,msg); return box;
+}
+
+// ==== Beredskap (øvst i Internkontroll) ====
+const DEFAULT_BERED=["Brannslokkar og brannteppe","Førstehjelpsskrin","Naudstopp for pumpene","Sikringsskap / hovudstraum","Møteplass ved brann","Ved brann","Ved søl av drivstoff","Ved ran eller truande kunde","Ved personskade"].map((t,i)=>({id:"b"+i, tittel:t, tekst:""}));
+let BERED=null, beredTried=false, beredEdit=false;
+async function loadBered(){ beredTried=true; try{ const j=await getRaw("beredskap.json"); BERED=(j && j.felt) ? j.felt : DEFAULT_BERED.map(x=>({...x})); }catch(e){ BERED=DEFAULT_BERED.map(x=>({...x})); } applyBered(); return BERED; }
+function applyBered(){
+  if(!IK || !BERED) return;
+  const filled=BERED.filter(f=>f.tekst && f.tekst.trim());
+  const P={id:"beredskap", namn:"Beredskap", tittel:"Naudnummer og kva du gjer", bolkar:[{id:"beredskap", b:"!", tittel:"Beredskap", intro:"Naudnummer, brann, ran og søl", innhald:[{t:"kv", r:[["Brann","110"],["Politi","112"],["Ambulanse","113"],["Giftinformasjonen","22 59 13 00"]].concat(filled.map(f=>[f.tittel,f.tekst]))}]}]};
+  const i=IK.permar.findIndex(p=>p.id==="beredskap"); if(i>=0) IK.permar[i]=P; else IK.permar.push(P);
+  ikIndex=null;
+}
+function beredCard(){
+  const b=document.createElement("button"); b.type="button"; b.className="beredbtn";
+  b.innerHTML='<span class="bi">🚨</span><span class="bt"><b>Beredskap</b><small>Naudnummer · brann · ran · søl av drivstoff</small></span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  b.onclick=()=>openSec("beredskap"); return b;
+}
+function renderBered(root){
+  const back=document.createElement("button"); back.type="button"; back.className="ik-back"; back.textContent="‹ Internkontroll";
+  back.onclick=()=>{ ikSec=null; beredEdit=false; root.remove(); renderIK(); }; root.appendChild(back);
+  if(!BERED){ if(!beredTried) loadBered().then(()=>{ if(view==="ik" && ikSec==="beredskap"){ root.remove(); renderIK(); } }); const p=document.createElement("p"); p.className="ik-empty"; p.textContent="Hentar …"; root.appendChild(p); return; }
+  const nums=document.createElement("div"); nums.className="nodgrid";
+  [["110","Brann"],["112","Politi"],["113","Ambulanse"],["22591300","Giftinformasjonen","22 59 13 00"]].forEach(([n,l,show])=>{ const a=document.createElement("a"); a.className="nod"+(n.length===3?" big":""); a.href="tel:"+n; a.innerHTML='<b>'+esc(show||n)+'</b><span>'+esc(l)+'</span>'; nums.appendChild(a); });
+  root.appendChild(nums);
+  const boss=(CONTACTS||[]).find(c=>/^Kristoffer/i.test(c.namn) && c.tlf);
+  if(boss){ const a=document.createElement("a"); a.className="ik-row callboss"; a.href="tel:+47"+boss.tlf; a.innerHTML='<span class="lt tel">📞</span><span class="tx"><b>Ring Kristoffer</b><small>Når det har skjedd noko alvorleg – etter at naudetaten er varsla</small></span><span class="num">'+esc(fmtTel(boss.tlf))+'</span>'; const l=document.createElement("div"); l.className="ik-list"; l.appendChild(a); root.appendChild(l); }
+  else if(!CONTACTS && TOKEN){ loadContacts().then(()=>{ if(view==="ik" && ikSec==="beredskap" && CONTACTS){ root.remove(); renderIK(); } }).catch(()=>{}); }
+  if(beredEdit && isOwner){ renderBeredForm(root); return; }
+  const filled=BERED.filter(f=>f.tekst && f.tekst.trim());
+  const art=document.createElement("article"); art.className="ik-body";
+  let h='<h2>Kva gjer eg?</h2>';
+  if(!filled.length) h+='<p style="color:var(--ink2)">'+(isOwner?"Ingenting er fylt inn enno. Trykk «Rediger beredskap» og skriv kvar utstyret er og kva dei tilsette skal gjere.":"Ingenting er fylt inn enno. Ring 110, 112 eller 113 ved fare, og så Kristoffer.")+'</p>';
+  filled.forEach(f=>{ h+='<h3>'+esc(f.tittel)+'</h3><p style="white-space:pre-line">'+esc(f.tekst)+'</p>'; });
+  art.innerHTML=h; root.appendChild(art);
+  if(isOwner){ const missing=BERED.filter(f=>!(f.tekst&&f.tekst.trim())); if(missing.length && filled.length){ const p=document.createElement("p"); p.className="status"; p.textContent="Ikkje fylt inn: "+missing.map(f=>f.tittel).join(", "); root.appendChild(p); }
+    const eb=document.createElement("button"); eb.type="button"; eb.className="btn ghost"; eb.textContent="Rediger beredskap"; eb.onclick=()=>{ beredEdit=true; root.remove(); renderIK(); window.scrollTo({top:0}); }; root.appendChild(eb); }
+}
+function renderBeredForm(root){
+  const draft=BERED.map(f=>({...f}));
+  const f=document.createElement("form"); f.className="vform"; f.onsubmit=e=>e.preventDefault();
+  const h=document.createElement("h2"); h.style.cssText="margin:0;font-size:22px"; h.textContent="Rediger beredskap"; f.appendChild(h);
+  const hint=document.createElement("p"); hint.className="hint"; hint.style.margin="0"; hint.textContent="Skriv kort og konkret. Felt du let stå tomme, blir ikkje viste for dei tilsette."; f.appendChild(hint);
+  const draw=()=>{ f.querySelectorAll(".bfield").forEach(x=>x.remove());
+    draft.forEach((d,i)=>{ const w=document.createElement("div"); w.className="bfield";
+      const t=document.createElement("input"); t.type="text"; t.value=d.tittel; t.oninput=()=>{ d.tittel=t.value; };
+      const ta=document.createElement("textarea"); ta.rows=3; ta.value=d.tekst; ta.placeholder="T.d. «Ved inngangsdøra og på kjøkkenet»"; ta.oninput=()=>{ d.tekst=ta.value; };
+      const x=document.createElement("button"); x.type="button"; x.className="del"; x.textContent="Fjern"; x.onclick=()=>{ draft.splice(i,1); draw(); };
+      w.append(t,ta,x); f.insertBefore(w, addRow); }); };
+  const addRow=document.createElement("div"); addRow.className="row";
+  const add=document.createElement("button"); add.type="button"; add.className="btn ghost"; add.textContent="+ Nytt felt"; add.onclick=()=>{ draft.push({id:"b"+Date.now().toString(36), tittel:"", tekst:""}); draw(); };
+  const save=document.createElement("button"); save.type="button"; save.className="btn"; save.textContent="Lagre";
+  const cancel=document.createElement("button"); cancel.type="button"; cancel.className="btn ghost"; cancel.textContent="Avbryt"; cancel.onclick=()=>{ beredEdit=false; root.remove(); renderIK(); };
+  const msg=document.createElement("p"); msg.className="sub"; msg.style.margin="0";
+  save.onclick=async()=>{ const clean=draft.map(d=>({id:d.id, tittel:(d.tittel||"").trim(), tekst:(d.tekst||"").trim()})).filter(d=>d.tittel);
+    save.disabled=true; msg.textContent="Lagrar …";
+    try{ await putJSON("beredskap.json", ()=>({felt:clean}), "Beredskap endra"); BERED=clean; applyBered(); beredEdit=false; root.remove(); renderIK(); toast("Lagra ✓"); }catch(e){ msg.textContent="Fekk ikkje lagra. Prøv igjen."; save.disabled=false; } };
+  addRow.append(add); f.appendChild(addRow);
+  const r2=document.createElement("div"); r2.className="row"; r2.append(save,cancel); f.append(r2,msg);
+  root.appendChild(f); draw();
+}
+
 $("lightbox").onclick = ()=>{ $("lightbox").hidden=true; $("lbImg").src=""; };
 const navbar=$("navbar"); addEventListener("scroll",()=>navbar.classList.toggle("on", scrollY>70),{passive:true});
 let lastDate = today().date;
