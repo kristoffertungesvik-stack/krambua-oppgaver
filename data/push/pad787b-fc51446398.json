@@ -1,0 +1,12 @@
+{
+ "id": "pad787b",
+ "sub": {
+  "endpoint": "https://web.push.apple.com/QCFNujOhXb9oyaPfOW4NlE4UhyAwjV2zWdBDMgkap_8Mk51OjrAriHCYPUECUVU5om91gOZuLQ85i_J0MMHBnz9NVrTbFKtZfcc_-_JNZNMLmkUj5mV5m4hIqgPfm4_XLMzSZynQaib0Fh8TYwPI-1Kodheus9jRp-5bnr2RZek",
+  "expirationTime": null,
+  "keys": {
+   "p256dh": "BGLZAQFrVh54YluUYgNSoP_6cXQEEyVCymeJeNiHHQzA2nvxsUq5JNdvv5pZuu90nvc-gZkrd53zUdxbtcjwXGE",
+   "auth": "3X8by7Mosss9gMspA0E0Ag"
+  }
+ },
+ "laga": "2026-11-30T20:49:11.358Z"
+}
