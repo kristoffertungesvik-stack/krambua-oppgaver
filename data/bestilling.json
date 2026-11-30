@@ -10,7 +10,11 @@
    "id": "omx1nv4u8fepr",
    "tekst": "Ostepølse fryst",
    "namn": "Dagmar Born",
-   "tid": 1795945977152
+   "tid": 1795945977152,
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796038868971
+   }
   },
   {
    "id": "omwyycm2ulnbp",
