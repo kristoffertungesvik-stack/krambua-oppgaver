@@ -9,5 +9,10 @@
  "bilete": [
   "data/bilete/2026-11-30/avvik-1796071836312-0.jpg"
  ],
- "status": "open"
+ "status": "lukka",
+ "lukka": {
+  "namn": "Kristoffer Moe Tungesvik",
+  "tid": 1796071923935,
+  "kommentar": "Test"
+ }
 }
