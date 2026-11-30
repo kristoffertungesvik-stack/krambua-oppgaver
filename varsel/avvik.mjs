@@ -27,8 +27,8 @@ webpush.setVapidDetails("mailto:krissi0507@icloud.com", process.env.VAPID_PUBLIC
 const cut = (s, n) => (s = String(s || "")).length > n ? s.slice(0, n - 1) + "…" : s;
 for (const a of avvik) {
   const payload = { title: `⚠️ Avvik: ${a.kategori}`, body: cut(`${a.namn ? a.namn + ": " : ""}${a.kva}`, 160), url: APP_URL };
-  for (const s of subs) {
-    try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 86400, urgency: "high" }); console.log("Sendt til", s.id); }
+  await Promise.all(subs.map(async s => {
+    try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 86400, urgency: "high", timeout: 15000 }); console.log("Sendt til", s.id); }
     catch (e) { console.log("Feil for", s.id, e.statusCode || e.message); }
-  }
+  }));
 }

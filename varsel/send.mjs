@@ -80,13 +80,14 @@ async function main() {
   }
 
   let gone = 0;
-  for (const s of targets) {
-    try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 3600, urgency: "high" }); console.log("Sendt til", s.id); }
+  // Send til alle samtidig, med tidsgrense, så éin telefon som ikkje svarar ikkje stoppar resten.
+  await Promise.all(targets.map(async s => {
+    try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 3600, urgency: "high", timeout: 15000 }); console.log("Sendt til", s.id, path.basename(s.f)); }
     catch (e) {
-      console.log("Feil for", s.id, e.statusCode || e.message);
-      if (e.statusCode === 404 || e.statusCode === 410) { fs.unlinkSync(s.f); gone++; }   // eininga har slått av varsel
+      console.log("Feil for", s.id, path.basename(s.f), e.statusCode || e.message);
+      if (e.statusCode === 404 || e.statusCode === 410) { try { fs.unlinkSync(s.f); gone++; } catch {} }   // eininga har slått av varsel
     }
-  }
+  }));
   if (gone) {
     execSync('git config user.name "Krambua-varsel" && git config user.email "varsel@users.noreply.github.com"');
     try { execSync(`git add -A ${subsDir} && git commit -m "Fjerna ${gone} utgått(e) varsel-abonnement" && (git push || (git pull --rebase && git push))`, { stdio: "inherit" }); }
