@@ -389,6 +389,45 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
 .bfield .del{align-self:flex-end;font:inherit;font-size:14px;color:#d70015;background:none;border:none;cursor:pointer}
 .ed-mhead{margin:6px 0 -6px 16px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
 .ik-row .lt.sal{font-size:12px}
+/* ---------- timeliste ---------- */
+.tmmonth{display:flex;align-items:center;justify-content:space-between;background:var(--cell);border-radius:16px;padding:6px}
+.tmmonth b{font-size:17px}
+.tmmonth button{font:inherit;font-size:24px;line-height:1;width:44px;height:40px;border:none;border-radius:12px;background:var(--fill);color:var(--accent);cursor:pointer}
+.tmsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tmsum div{background:var(--cell);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.tmsum b{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tmsum span{font-size:12px;color:var(--ink2);line-height:1.25}
+.tmshift{display:flex;flex-direction:column;gap:10px;background:var(--cell);padding:14px 16px}
+.group .tmshift + .tmshift{border-top:.5px solid var(--sep,rgba(60,60,67,.18))}
+.group .tmshift:first-of-type{border-radius:16px 16px 0 0}.group .tmshift:last-child{border-radius:0 0 16px 16px}.group .tmshift:only-of-type{border-radius:16px}
+.tmshift .tx{display:flex;flex-direction:column;gap:2px}.tmshift .tx b{font-size:17px}.tmshift .tx span{font-size:14px;color:var(--ink2)}
+.tmbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tmbtns .btn{flex:1 1 auto;min-width:110px}
+.tmlink{font:inherit;font-size:15px;color:var(--accent);background:none;border:none;padding:8px 4px;cursor:pointer}
+.tmrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--cell);border:none;padding:12px 16px;cursor:pointer;position:relative}
+.tmrow + .tmrow::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep,rgba(60,60,67,.18))}
+.group .tmrow:nth-child(2){border-radius:16px 16px 0 0}.group .tmrow:last-child{border-radius:0 0 16px 16px}.group .tmrow:nth-child(2):last-child{border-radius:16px}
+.tmrow .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.tmrow .tx b{font-size:16px}.tmrow .tx small{font-size:13px;color:var(--ink2);line-height:1.35}
+.tmrow .h{font-weight:700;font-variant-numeric:tabular-nums}
+.tmrow .st{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(255,149,0,.15);color:#c76a00;white-space:nowrap}
+.tmrow.ok .st{background:rgba(52,199,89,.15);color:#248a3d}
+.tmrow:disabled{cursor:default;opacity:1}
+.tmempty{margin:0;background:var(--cell);border-radius:16px;padding:14px 16px;color:var(--ink2)}
+.tmmiss{margin:0;background:rgba(255,59,48,.08);color:#d70015;border-radius:12px;padding:10px 12px;font-size:14px}
+.tmtable .num{font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+.tmtable .miss{color:#d70015}
+.tmnote{background:var(--cell);border-radius:16px;padding:14px 16px;line-height:1.45}
+.tmnote.warn{box-shadow:inset 0 0 0 1.5px rgba(255,59,48,.5)}
+.tmfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);padding:0 4px}
+.tmpriv{background:var(--cell);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.tmpriv summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.tmpriv p{margin:8px 0 0}
+.tmlogin h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.tmerr{margin:0;color:#d70015;font-size:14px}.tmerr:empty{display:none}
+.tmform{display:flex;flex-direction:column;gap:10px}
+.tmform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tmform input,.tmform textarea{font:inherit;font-size:17px;padding:11px 12px;border:none;border-radius:12px;background:var(--fill);color:var(--ink);width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:46px}
+.tmrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* ---------- bestilling ---------- */
 .oform{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--cell);border-radius:16px;padding:12px}
 .scanbtn{display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:12px;padding:0 14px;background:rgba(0,122,255,.10);color:var(--accent);cursor:pointer}
@@ -488,6 +527,22 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
     <button class="btn" type="button" id="tsDone">Merk som gjort</button>
     <div class="row2"><button class="btn ghost" type="button" id="tsClose">Avbryt</button><button class="btn danger" type="button" id="tsUndo">Angre avkryssing</button></div>
   </div>
+  <div class="sheet" id="tmSheet" hidden role="dialog" aria-labelledby="tmTitle">
+    <div class="grab"></div>
+    <h2 id="tmTitle">Før timar</h2>
+    <p class="tsub" id="tmSub"></p>
+    <div class="tmform">
+      <label>Dato<input type="date" id="tmDato"></label>
+      <div class="tmrow2"><label>Frå<input type="time" id="tmFra" step="300"></label><label>Til<input type="time" id="tmTil" step="300"></label></div>
+      <label>Pause (minutt)<input type="number" id="tmPause" min="0" max="240" step="5" inputmode="numeric" value="0"></label>
+      <label>Kommentar (valfritt)<textarea id="tmKomm" rows="2" maxlength="500" placeholder="T.d. «Vart verande til kassa var talt opp»"></textarea></label>
+    </div>
+    <p class="smsg" id="tmMsg" role="status"></p>
+    <button class="btn" type="button" id="tmSave">Lagre</button>
+    <button class="btn ghost" type="button" id="tmApprove" hidden>Godkjenn</button>
+    <button class="btn ghost" type="button" id="tmDel" hidden style="color:#d70015">Slett</button>
+    <button class="btn ghost" type="button" id="tmClose">Avbryt</button>
+  </div>
   <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>
   <div class="sheet" id="tempSheet" hidden role="dialog" aria-labelledby="tempTitle">
     <div class="grab"></div>
@@ -568,6 +623,7 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
       <button type="button" id="vOrder" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span>Bestill</span><b class="badge" id="oBadge" hidden></b></button>
       <button type="button" id="vVask" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><span>Vask</span></button>
       <button type="button" id="vIK" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 2.6v5.5c0 4.4-2.9 8.1-7 9.5-4.1-1.4-7-5.1-7-9.5V5.8l7-2.6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>Internkontroll</span></button>
+      <button type="button" id="vTimar" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Timar</span></button>
       <button type="button" id="vEdit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Rediger</span></button>
     </div>
     <div class="wk" id="wkNav" hidden>
@@ -745,6 +801,7 @@ $("vWeek").onclick=()=>setView("week");
 $("vOrder").onclick=()=>setView("bestill");
 $("vIK").onclick=()=>{ ikSec=null; setView("ik"); };
 $("vVask").onclick=()=>{ vaskSec=null; vaskQuery=""; vaskEdit=null; vaskTried=false; const r=$("vaskRoot"); if(r) r.remove(); setView("vask"); };
+$("vTimar").onclick=()=>{ tmPerson=null; tmLoaded=false; setView("timar"); };
 $("vEdit").onclick=()=>{ editorBuilt=false; draft=null; edSec=null; setView("edit"); };
 $("wkPrev").onclick=()=>{weekOffset--; setView("week");};
 $("wkNext").onclick=()=>{weekOffset++; setView("week");};
@@ -781,8 +838,9 @@ function taskButton(task, date, isToday, tag){
 
 function updateTabs(){
   const seg=document.querySelector(".seg"); if(!seg) return;
-  const ids={today:"vToday",week:"vWeek",bestill:"vOrder",vask:"vVask",ik:"vIK",edit:"vEdit"};
+  const ids={today:"vToday",week:"vWeek",bestill:"vOrder",vask:"vVask",ik:"vIK",timar:"vTimar",edit:"vEdit"};
   const btns=[...seg.querySelectorAll("button")].filter(b=>!b.hidden);
+  const ikl=$("vIK").querySelector("span"); if(ikl) ikl.textContent = btns.length>=7 ? "IK" : "Internkontroll";
   btns.forEach(b=>b.setAttribute("aria-pressed", String(b.id===ids[view])));
   seg.style.setProperty("--n", btns.length);
   seg.style.setProperty("--i", Math.max(0, btns.findIndex(b=>b.id===ids[view])));
@@ -793,6 +851,7 @@ function render(){
   if(view==="bestill"){ editorBuilt=false; renderOrders(); return; }
   if(view==="ik"){ editorBuilt=false; renderIK(); return; }
   if(view==="vask"){ editorBuilt=false; renderVask(); return; }
+  if(view==="timar"){ editorBuilt=false; renderTimar(); return; }
   editorBuilt=false;
   const t = today();
   const isWeekday = true;
@@ -2172,7 +2231,7 @@ $("tsUndo").onclick = ()=>{
   const {date, task} = ts; hideEl($("taskSheet")); ts=null; setTask(date, task.id, null);
 };
 $("tsClose").onclick = ()=>{ hideEl($("taskSheet")); ts=null; };
-$("scrim").onclick = ()=>{ if(!$("taskSheet").hidden){ hideEl($("taskSheet")); ts=null; } else if(!$("tempSheet").hidden){ hideEl($("tempSheet")); } else if(!$("avvikSheet").hidden){ hideEl($("avvikSheet")); } else closeSheet(); };
+$("scrim").onclick = ()=>{ if(!$("taskSheet").hidden){ hideEl($("taskSheet")); ts=null; } else if(!$("tempSheet").hidden){ hideEl($("tempSheet")); } else if(!$("avvikSheet").hidden){ hideEl($("avvikSheet")); } else if(!$("tmSheet").hidden){ hideEl($("tmSheet")); } else closeSheet(); };
 
 // ==== Felles: les-endre-skriv av JSON-filer i data/ ====
 async function getJSON(path){
@@ -2509,6 +2568,338 @@ function renderBeredForm(root){
   addRow.append(add); f.appendChild(addRow);
   const r2=document.createElement("div"); r2.className="row"; r2.append(save,cancel); f.append(r2,msg);
   root.appendChild(f); draw();
+}
+
+
+// ==== Timeliste (Supabase: innlogging med e-post og passord, data i EU) ====
+const SB_URL="https://wkffodqqptlbnzjqcoiy.supabase.co", SB_KEY="sb_publishable_A3B_G7TENGjBwab5nSUViw_I9H5iqoK";
+const TM_START="2026-12-01";   // vakter før dette blir ikkje etterlyste
+let sbSess=null; try{ sbSess=JSON.parse(localStorage.getItem("krambua-sb")||"null"); }catch(e){}
+let tmProfil=null, tmRows=null, tmProfiles=null, tmMonth=null, tmMode="mine", tmBusy=false, tmErr="", tmPerson=null, tmLoaded=false;
+function sbSave(s){ sbSess=s; try{ s ? localStorage.setItem("krambua-sb", JSON.stringify(s)) : localStorage.removeItem("krambua-sb"); }catch(e){} }
+function sbStore(j){ if(!j || !j.access_token) throw new Error("Ingen økt"); sbSave({access_token:j.access_token, refresh_token:j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now()/1000)+(j.expires_in||3600), user:{id:j.user&&j.user.id, email:j.user&&j.user.email}}); }
+async function sbAuth(path, body, auth){
+  const r=await fetch(SB_URL+"/auth/v1/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json",...(auth?{"Authorization":"Bearer "+auth}:{})},body:JSON.stringify(body||{})});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const m=(j&&(j.msg||j.error_description||j.message||j.error_code))||("HTTP "+r.status); const e=new Error(m); e.code=(j&&(j.error_code||j.code))||r.status; throw e; }
+  return j;
+}
+async function sbToken(){
+  if(!sbSess) return null;
+  if(sbSess.expires_at - 60 > Date.now()/1000) return sbSess.access_token;
+  try{ sbStore(await sbAuth("token?grant_type=refresh_token",{refresh_token:sbSess.refresh_token})); return sbSess.access_token; }
+  catch(e){ if(navigator.onLine!==false){ sbSave(null); tmProfil=null; } return null; }
+}
+async function sb(path, opt){
+  opt=opt||{};
+  const tok=await sbToken(); if(!tok) throw new Error("Ikkje innlogga");
+  const r=await fetch(SB_URL+"/rest/v1/"+path,{method:opt.method||"GET",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+tok,"Content-Type":"application/json","Prefer":"return=representation"},body:opt.body?JSON.stringify(opt.body):undefined});
+  if(r.status===401){ sbSave(null); tmProfil=null; throw new Error("Ikkje innlogga"); }
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const e=new Error((j&&(j.message||j.hint))||("HTTP "+r.status)); e.code=j&&j.code; throw e; }
+  return j;
+}
+const tmErrText=e=>{ const m=String(e&&e.message||e);
+  if(/Invalid login credentials/i.test(m)) return "Feil e-post eller passord.";
+  if(/already registered|already exists/i.test(m)) return "Det finst alt ein konto med denne e-posten. Logg inn i staden.";
+  if(/Password should be|weak/i.test(m)) return "Passordet er for svakt. Bruk minst 8 teikn.";
+  if(/valid email|invalid.*email|email_address_invalid/i.test(m)) return "Sjekk at e-postadressa er rett.";
+  if(/rate limit|too many/i.test(m)) return "For mange forsøk. Vent litt og prøv igjen.";
+  if(/duplicate key|timar_user_id_dato_fra_key/i.test(m)) return "Du har alt ført ei vakt som startar på same tid den dagen.";
+  if(/timar_check|check constraint/i.test(m)) return "Sjekk klokkesletta – «til» må vere etter «frå».";
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Fekk ikkje kontakt. Sjekk nettet og prøv igjen.";
+  return "Noko gjekk gale: "+m; };
+
+// --- tid og datoar ---
+const tmMin=t=>{ const [h,m]=String(t||"0:0").split(":").map(Number); return h*60+(m||0); };
+const tmHM=t=>String(t||"").slice(0,5);
+const tmDur=r=>Math.max(0, tmMin(r.til)-tmMin(r.fra)-(r.pause_min||0));
+const tmFmtH=min=>{ const h=min/60; return (Math.round(h*100)/100).toLocaleString("nb-NO",{maximumFractionDigits:2})+" t"; };
+const tmDow=iso=>{ const d=new Date(iso+"T12:00:00Z").getUTCDay(); return d===0?7:d; };
+const tmDayLabel=iso=>DAYNAMES[tmDow(iso)-1].slice(0,3)+" "+Number(iso.slice(8,10))+". "+["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"][Number(iso.slice(5,7))-1];
+const MND=["Januar","Februar","Mars","April","Mai","Juni","Juli","August","September","Oktober","November","Desember"];
+function tmMonthRange(m){ const [y,mm]=m.split("-").map(Number); const last=new Date(Date.UTC(y,mm,0)).getUTCDate(); return [m+"-01", m+"-"+String(last).padStart(2,"0")]; }
+function tmShiftMonth(m,d){ let [y,mm]=m.split("-").map(Number); mm+=d; while(mm>12){mm-=12;y++;} while(mm<1){mm+=12;y--;} return y+"-"+String(mm).padStart(2,"0"); }
+function tmSplit(r){ // kveld = kvardag etter 18:00, helg = laurdag/sundag
+  const dur=tmDur(r), dow=tmDow(r.dato);
+  if(dow>=6) return {tot:dur, kveld:0, helg:dur};
+  const a=tmMin(r.fra), b=tmMin(r.til), k=Math.max(0, b-Math.max(a,18*60));
+  return {tot:dur, kveld:Math.min(k,dur), helg:0};
+}
+function tmPlanned(pid, from, to){
+  if(!VAKTER || !pid) return [];
+  const out=[]; Object.keys(VAKTER).filter(d=>d>=from && d<=to && d>=TM_START).sort().forEach(d=>(VAKTER[d]||[]).forEach(s=>{ if(s.id===pid) out.push({dato:d, fra:s.fra, til:s.til}); }));
+  return out;
+}
+function tmShiftDone(s){ const t=today(); if(s.dato<t.date) return true; if(s.dato>t.date) return false; return nowHM()>=s.til; }
+function tmMatched(s, rows, uid){ return rows.some(r=>r.user_id===uid && r.dato===s.dato && (tmHM(r.planlagt_fra)===s.fra || (tmMin(r.fra)<tmMin(s.til) && tmMin(r.til)>tmMin(s.fra)))); }
+function tmSkipped(){ try{ return JSON.parse(localStorage.getItem("krambua-tm-skip")||"[]"); }catch(e){ return []; } }
+function tmSkip(key){ const a=tmSkipped(); a.push(key); try{ localStorage.setItem("krambua-tm-skip", JSON.stringify(a.slice(-200))); }catch(e){} }
+
+// --- lasting ---
+async function tmLoad(){
+  if(tmBusy) return; tmBusy=true; tmErr="";
+  try{
+    if(!tmMonth) tmMonth=today().date.slice(0,7);
+    if(!sbSess){ tmProfil=null; return; }
+    const uid=sbSess.user.id;
+    const p=await sb("profiles?select=*&id=eq."+uid); tmProfil=p[0]||null;
+    if(TOKEN && !VAKTER) await loadVakter();
+    if(tmProfil && tmProfil.godkjent){
+      const [a,b]=tmMonthRange(tmMonth);
+      tmRows=await sb(`timar?select=*&dato=gte.${a}&dato=lte.${b}&order=dato.asc,fra.asc`);
+      tmProfiles = tmIsAdmin() ? await sb("profiles?select=*&order=namn.asc") : null;
+    }
+  }catch(e){ tmErr=tmErrText(e); }
+  finally{ tmBusy=false; tmLoaded=true; if(view==="timar") renderTimar(); }
+}
+const tmIsAdmin=()=>!!(tmProfil && tmProfil.rolle==="admin" && tmProfil.godkjent);
+
+// --- visning ---
+function renderTimar(){
+  $("dateline").textContent="Timeliste"; $("bigTitle").textContent="Timar";
+  $("ring").hidden=true; $("progBox").hidden=true; $("note").hidden=true; $("shareBox").hidden=true;
+  const list=$("list"); list.innerHTML="";
+  if(!tmLoaded){ const p=document.createElement("p"); p.className="ik-empty"; p.textContent="Hentar …"; list.appendChild(p); tmLoad(); return; }
+  if(!sbSess){ list.appendChild(tmLoginCard()); list.appendChild(tmPrivacy()); return; }
+  if(tmErr && !tmProfil){ list.appendChild(tmNote("⚠️ "+tmErr, true)); list.appendChild(tmLogoutBtn()); return; }
+  if(!tmProfil){ list.appendChild(tmNote("Fann ikkje profilen din. Logg ut og inn att, eller spør Kristoffer.")); list.appendChild(tmLogoutBtn()); return; }
+  if(!tmProfil.godkjent){
+    list.appendChild(tmNote(`<b>Hei ${esc(tmProfil.namn)}!</b><br>Kontoen din er laga og ventar på at Kristoffer godkjenner han. Du får føre timar så snart det er gjort.`));
+    const b=document.createElement("button"); b.type="button"; b.className="btn ghost"; b.textContent="Sjekk på nytt"; b.onclick=()=>{ tmLoaded=false; renderTimar(); };
+    list.append(b, tmLogoutBtn(), tmPrivacy()); return;
+  }
+  if(tmIsAdmin()){
+    const sw=document.createElement("div"); sw.className="vseg"; sw.setAttribute("role","group");
+    [["mine","Mine timar"],["alle","Alle tilsette"]].forEach(([k,l])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=l; b.setAttribute("aria-pressed",String(tmMode===k)); b.onclick=()=>{ tmMode=k; tmPerson=null; renderTimar(); }; sw.appendChild(b); });
+    list.appendChild(sw);
+  }
+  list.appendChild(tmMonthNav());
+  if(tmErr) list.appendChild(tmNote("⚠️ "+tmErr, true));
+  if(!tmRows){ const p=document.createElement("p"); p.className="ik-empty"; p.textContent="Hentar …"; list.appendChild(p); return; }
+  if(tmIsAdmin() && tmMode==="alle") tmRenderAdmin(list); else tmRenderMine(list);
+  const foot=document.createElement("div"); foot.className="tmfoot";
+  foot.innerHTML=`<span>Innlogga som ${esc(sbSess.user.email||tmProfil.namn)}</span>`;
+  foot.appendChild(tmLogoutBtn(true)); list.appendChild(foot);
+  list.appendChild(tmPrivacy());
+}
+function tmNote(html, warn){ const d=document.createElement("div"); d.className="tmnote"+(warn?" warn":""); d.innerHTML=html; return d; }
+function tmLogoutBtn(link){ const b=document.createElement("button"); b.type="button"; b.className=link?"tmlink":"btn ghost"; b.textContent="Logg ut";
+  b.onclick=async()=>{ const t=sbSess&&sbSess.access_token; sbSave(null); tmProfil=null; tmRows=null; tmProfiles=null; tmMode="mine"; tmLoaded=true; renderTimar(); try{ if(t) await sbAuth("logout",{},t); }catch(e){} }; return b; }
+function tmMonthNav(){
+  const n=document.createElement("div"); n.className="tmmonth";
+  const [y,m]=tmMonth.split("-").map(Number);
+  const p=document.createElement("button"); p.type="button"; p.textContent="‹"; p.setAttribute("aria-label","Førre månad");
+  const x=document.createElement("button"); x.type="button"; x.textContent="›"; x.setAttribute("aria-label","Neste månad");
+  const t=document.createElement("b"); t.textContent=MND[m-1]+" "+y;
+  p.onclick=()=>{ tmMonth=tmShiftMonth(tmMonth,-1); tmRows=null; tmPerson=null; renderTimar(); tmLoad(); };
+  x.onclick=()=>{ tmMonth=tmShiftMonth(tmMonth,1); tmRows=null; tmPerson=null; renderTimar(); tmLoad(); };
+  n.append(p,t,x); return n;
+}
+function tmRenderMine(list){
+  const uid=sbSess.user.id; const mine=tmRows.filter(r=>r.user_id===uid);
+  const [a,b]=tmMonthRange(tmMonth);
+  const sum=mine.reduce((s,r)=>{ const x=tmSplit(r); s.tot+=x.tot; s.kveld+=x.kveld; s.helg+=x.helg; return s; },{tot:0,kveld:0,helg:0});
+  const skip=tmSkipped();
+  const todo=tmPlanned(tmProfil.person_id, a, b).filter(s=>tmShiftDone(s) && !tmMatched(s, tmRows, uid) && !skip.includes(s.dato+"|"+s.fra));
+  const sc=document.createElement("div"); sc.className="tmsum";
+  sc.innerHTML=`<div><b>${tmFmtH(sum.tot)}</b><span>Totalt</span></div><div><b>${tmFmtH(sum.kveld)}</b><span>Kveld (kvardag etter 18)</span></div><div><b>${tmFmtH(sum.helg)}</b><span>Laurdag/sundag</span></div>`;
+  list.appendChild(sc);
+  if(todo.length){
+    const g=document.createElement("div"); g.className="group";
+    const h=document.createElement("div"); h.className="ghead"; h.innerHTML=`<h3>Stadfest vaktene dine</h3><span class="cnt">${todo.length}</span>`; g.appendChild(h);
+    todo.forEach(s=>{
+      const c=document.createElement("div"); c.className="tmshift";
+      c.innerHTML=`<div class="tx"><b>${esc(tmDayLabel(s.dato))}</b><span>${esc(s.fra)}–${esc(s.til)} · ${tmFmtH(tmMin(s.til)-tmMin(s.fra))} etter vaktlista</span></div>`;
+      const btns=document.createElement("div"); btns.className="tmbtns";
+      const ok=document.createElement("button"); ok.type="button"; ok.className="btn"; ok.textContent="Stemmer";
+      ok.onclick=async()=>{ ok.disabled=true; ok.textContent="Lagrar …"; try{ await sb("timar",{method:"POST",body:{dato:s.dato,fra:s.fra,til:s.til,pause_min:0,planlagt_fra:s.fra,planlagt_til:s.til}}); toast("Ført ✓"); tmLoad(); }catch(e){ ok.disabled=false; ok.textContent="Stemmer"; toast(tmErrText(e)); } };
+      const ed=document.createElement("button"); ed.type="button"; ed.className="btn ghost"; ed.textContent="Endre";
+      ed.onclick=()=>tmOpenForm({dato:s.dato,fra:s.fra,til:s.til,pause_min:0,planlagt_fra:s.fra,planlagt_til:s.til});
+      const no=document.createElement("button"); no.type="button"; no.className="tmlink"; no.textContent="Jobba ikkje";
+      no.onclick=()=>{ tmSkip(s.dato+"|"+s.fra); renderTimar(); toast("Fjerna frå lista"); };
+      btns.append(ok,ed,no); c.appendChild(btns); g.appendChild(c);
+    });
+    list.appendChild(g);
+  }
+  const add=document.createElement("button"); add.type="button"; add.className="btn ghost"; add.textContent="+ Legg til timar";
+  add.onclick=()=>tmOpenForm({dato: tmMonth===today().date.slice(0,7) ? today().date : a, fra:"", til:"", pause_min:0}); list.appendChild(add);
+  const g=document.createElement("div"); g.className="group";
+  const h=document.createElement("div"); h.className="ghead"; h.innerHTML=`<h3>Førte timar</h3><span class="cnt">${mine.length}</span>`; g.appendChild(h);
+  if(!mine.length){ const p=document.createElement("p"); p.className="tmempty"; p.textContent="Ingen timar ført denne månaden enno."; g.appendChild(p); }
+  mine.forEach(r=>g.appendChild(tmRow(r, false)));
+  list.appendChild(g);
+}
+function tmRow(r, showName){
+  const b=document.createElement("button"); b.type="button"; b.className="tmrow"+(r.status==="godkjent"?" ok":"");
+  const name=showName ? ((tmProfiles||[]).find(p=>p.id===r.user_id)||{}).namn : null;
+  const diff = r.planlagt_fra && (tmHM(r.fra)!==tmHM(r.planlagt_fra) || tmHM(r.til)!==tmHM(r.planlagt_til));
+  b.innerHTML=`<span class="tx"><b>${esc(tmDayLabel(r.dato))}${name?" · "+esc(name):""}</b><small>${esc(tmHM(r.fra))}–${esc(tmHM(r.til))}${r.pause_min?` · ${r.pause_min} min pause`:""}${diff?` · <i>plan ${esc(tmHM(r.planlagt_fra))}–${esc(tmHM(r.planlagt_til))}</i>`:""}${!r.planlagt_fra?" · <i>ikkje på vaktlista</i>":""}${r.kommentar?"<br>"+esc(r.kommentar):""}</small></span><span class="h">${tmFmtH(tmDur(r))}</span><span class="st">${r.status==="godkjent"?"Godkjent ✓":"Sendt"}</span>`;
+  const canEdit = tmIsAdmin() || (r.status!=="godkjent" && r.user_id===sbSess.user.id);
+  if(canEdit) b.onclick=()=>tmOpenForm(r); else b.disabled=true;
+  return b;
+}
+// --- skjema ---
+let tmEdit=null;
+function tmOpenForm(r){
+  tmEdit=r; const isNew=!r.id;
+  $("tmTitle").textContent = isNew ? "Før timar" : "Endre timar";
+  $("tmSub").textContent = r.planlagt_fra ? `Vaktlista: ${tmHM(r.planlagt_fra)}–${tmHM(r.planlagt_til)}` : "";
+  $("tmDato").value=r.dato||today().date; $("tmFra").value=tmHM(r.fra); $("tmTil").value=tmHM(r.til);
+  $("tmPause").value=String(r.pause_min||0); $("tmKomm").value=r.kommentar||""; $("tmMsg").textContent="";
+  $("tmDel").hidden=isNew; $("tmSave").disabled=false;
+  const adm=tmIsAdmin() && r.id; $("tmApprove").hidden=!adm;
+  if(adm) $("tmApprove").textContent = r.status==="godkjent" ? "Opne for endring igjen" : "Godkjenn";
+  showEl($("tmSheet"));
+}
+function tmPlanFor(dato, fra, til){ const s=tmPlanned(tmProfil&&tmProfil.person_id, dato, dato); return s.find(x=>tmMin(x.fra)<tmMin(til) && tmMin(x.til)>tmMin(fra)) || null; }
+$("tmClose").onclick=()=>hideEl($("tmSheet"));
+$("tmSave").onclick=async()=>{
+  const dato=$("tmDato").value, fra=$("tmFra").value, til=$("tmTil").value, pause=Math.max(0,Math.min(240,parseInt($("tmPause").value||"0",10)||0)), komm=$("tmKomm").value.trim().slice(0,500);
+  if(!dato||!fra||!til){ $("tmMsg").textContent="Fyll inn dato, frå og til."; return; }
+  if(tmMin(til)<=tmMin(fra)){ $("tmMsg").textContent="«Til» må vere etter «frå»."; return; }
+  if(dato>today().date){ $("tmMsg").textContent="Du kan ikkje føre timar fram i tid."; return; }
+  const body={dato, fra, til, pause_min:pause, kommentar:komm||null};
+  if(!tmEdit.id){ const p = tmEdit.planlagt_fra && tmEdit.dato===dato ? {fra:tmEdit.planlagt_fra, til:tmEdit.planlagt_til} : tmPlanFor(dato,fra,til); body.planlagt_fra=p?p.fra:null; body.planlagt_til=p?p.til:null; }
+  $("tmSave").disabled=true; $("tmMsg").textContent="Lagrar …";
+  try{
+    if(tmEdit.id) await sb("timar?id=eq."+tmEdit.id,{method:"PATCH",body}); else await sb("timar",{method:"POST",body});
+    hideEl($("tmSheet")); toast("Lagra ✓"); tmLoad();
+  }catch(e){ $("tmMsg").textContent=tmErrText(e); $("tmSave").disabled=false; }
+};
+$("tmDel").onclick=async()=>{
+  if(!tmEdit||!tmEdit.id) return;
+  if($("tmDel").dataset.sure!=="1"){ $("tmDel").dataset.sure="1"; $("tmDel").textContent="Trykk igjen for å slette"; setTimeout(()=>{ $("tmDel").dataset.sure=""; $("tmDel").textContent="Slett"; },3000); return; }
+  $("tmDel").dataset.sure=""; $("tmDel").textContent="Slett";
+  try{ await sb("timar?id=eq."+tmEdit.id,{method:"DELETE"}); hideEl($("tmSheet")); toast("Sletta"); tmLoad(); }catch(e){ $("tmMsg").textContent=tmErrText(e); }
+};
+$("tmApprove").onclick=async()=>{
+  if(!tmEdit||!tmEdit.id) return; const ny = tmEdit.status==="godkjent" ? "innsendt" : "godkjent";
+  try{ await sb("timar?id=eq."+tmEdit.id,{method:"PATCH",body:{status:ny}}); hideEl($("tmSheet")); toast(ny==="godkjent"?"Godkjent ✓":"Opna for endring"); tmLoad(); }catch(e){ $("tmMsg").textContent=tmErrText(e); }
+};
+// --- innlogging / registrering ---
+let tmReg=false;
+function tmLoginCard(){
+  const f=document.createElement("form"); f.className="vform tmlogin"; f.onsubmit=e=>e.preventDefault();
+  const h=document.createElement("h2"); h.textContent= tmReg ? "Lag konto" : "Logg inn"; f.appendChild(h);
+  const intro=document.createElement("p"); intro.className="hint"; intro.style.margin="0";
+  intro.textContent = tmReg ? "Bruk din eigen e-post og eit passord du vel sjølv. Kristoffer må godkjenne kontoen før du kan føre timar." : "Timelista er privat – berre du og Kristoffer ser timane dine.";
+  f.appendChild(intro);
+  const mk=(label,type,ac,ph)=>{ const l=document.createElement("label"); l.append(label); const i=document.createElement("input"); i.type=type; i.autocomplete=ac; if(ph) i.placeholder=ph; if(type==="email"){ i.inputMode="email"; i.autocapitalize="off"; i.spellcheck=false; } l.appendChild(i); f.appendChild(l); return i; };
+  let namn=null, pid=null;
+  if(tmReg){
+    const l=document.createElement("label"); l.append("Kven er du?"); pid=document.createElement("select");
+    const o0=document.createElement("option"); o0.value=""; o0.textContent="Vel namnet ditt"; pid.appendChild(o0);
+    const ppl=(CONTACTS||[]).filter(c=>c.tilsett!==false && c.id).sort((a,b)=>a.namn.localeCompare(b.namn,"nb"));
+    ppl.forEach(c=>{ const o=document.createElement("option"); o.value=c.id; o.textContent=c.namn; pid.appendChild(o); });
+    const oa=document.createElement("option"); oa.value="anna"; oa.textContent="Står ikkje på lista"; pid.appendChild(oa);
+    const st=pushState(); if(st && st.id && ppl.some(c=>c.id===st.id)) pid.value=st.id;
+    l.appendChild(pid); f.appendChild(l);
+    namn=mk("Fullt namn","text","name","Fornamn Etternamn");
+    const sync=()=>{ const c=ppl.find(x=>x.id===pid.value); if(c && (!namn.value || namn.dataset.auto==="1")){ namn.value=c.namn; namn.dataset.auto="1"; } };
+    pid.onchange=sync; namn.oninput=()=>{ namn.dataset.auto=""; }; sync();
+    if(!CONTACTS && TOKEN) loadContacts().then(()=>{ if(view==="timar" && !sbSess){ renderTimar(); } }).catch(()=>{});
+  }
+  const em=mk("E-post","email","email","namn@eksempel.no");
+  const pw=mk("Passord","password", tmReg?"new-password":"current-password", tmReg?"Minst 8 teikn":"");
+  const msg=document.createElement("p"); msg.className="tmerr"; msg.setAttribute("role","status");
+  const go=document.createElement("button"); go.type="submit"; go.className="btn"; go.textContent= tmReg ? "Lag konto" : "Logg inn";
+  const sw=document.createElement("button"); sw.type="button"; sw.className="tmlink"; sw.textContent= tmReg ? "Har du konto? Logg inn" : "Ny her? Lag konto";
+  sw.onclick=()=>{ tmReg=!tmReg; renderTimar(); };
+  f.append(msg, go, sw);
+  if(!tmReg){ const fg=document.createElement("p"); fg.className="hint"; fg.style.cssText="margin:0;text-align:center"; fg.textContent="Gløymt passordet? Sei frå til Kristoffer."; f.appendChild(fg); }
+  f.onsubmit=async e=>{ e.preventDefault(); msg.textContent="";
+    const email=em.value.trim().toLowerCase(), pass=pw.value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent="Skriv inn ei gyldig e-postadresse."; em.focus(); return; }
+    if(tmReg){
+      if(!pid.value){ msg.textContent="Vel namnet ditt."; pid.focus(); return; }
+      if(!namn.value.trim()){ msg.textContent="Skriv namnet ditt."; namn.focus(); return; }
+      if(pass.length<8){ msg.textContent="Passordet må ha minst 8 teikn."; pw.focus(); return; }
+    }
+    go.disabled=true; go.textContent= tmReg ? "Lagar konto …" : "Loggar inn …";
+    try{
+      const j = tmReg ? await sbAuth("signup",{email,password:pass,data:{namn:namn.value.trim(), person_id: pid.value==="anna" ? "" : pid.value}})
+                      : await sbAuth("token?grant_type=password",{email,password:pass});
+      if(!j.access_token && j.user){ msg.textContent="Kontoen er laga. Logg inn no."; tmReg=false; go.disabled=false; go.textContent="Logg inn"; return; }
+      sbStore(j); tmReg=false; tmLoaded=false; renderTimar();
+    }catch(err){ msg.textContent=tmErrText(err); go.disabled=false; go.textContent= tmReg ? "Lag konto" : "Logg inn"; }
+  };
+  return f;
+}
+function tmPrivacy(){
+  const d=document.createElement("details"); d.className="tmpriv";
+  d.innerHTML=`<summary>Personvern – kva blir lagra?</summary>
+<p><b>Kva:</b> namnet ditt, e-postadressa di og timane du fører (dato, klokkeslett, pause og eventuell kommentar).</p>
+<p><b>Kvifor:</b> for å føre timeliste og rekne ut lønn. Arbeidsgivar har plikt til å ha oversikt over arbeidstida (arbeidsmiljølova).</p>
+<p><b>Kven ser det:</b> berre du og Kristoffer (admin). Andre tilsette ser ikkje timane dine.</p>
+<p><b>Kvar:</b> hos Supabase, på server i EU (Stockholm). Krambua Bensin &amp; Storkiosk AS er ansvarleg for opplysningane.</p>
+<p><b>Kor lenge:</b> så lenge det trengst for lønn og rekneskap, deretter blir det sletta.</p>
+<p><b>Rettane dine:</b> du kan be om innsyn, retting eller sletting – sei frå til Kristoffer.</p>`;
+  return d;
+}
+// --- admin ---
+async function tmPatchMany(ids, body){ if(!ids.length) return; await sb("timar?id=in.("+ids.join(",")+")",{method:"PATCH",body}); }
+function tmRenderAdmin(list){
+  const profs=tmProfiles||[]; const [a,b]=tmMonthRange(tmMonth); const skipToday=today().date;
+  const pending=profs.filter(p=>!p.godkjent);
+  if(pending.length){
+    const g=document.createElement("div"); g.className="group";
+    const h=document.createElement("div"); h.className="ghead"; h.innerHTML=`<h3>Nye kontoar</h3><span class="cnt">${pending.length}</span>`; g.appendChild(h);
+    pending.forEach(p=>{ const c=document.createElement("div"); c.className="tmshift";
+      const kopl=(CONTACTS||[]).find(x=>x.id===p.person_id);
+      c.innerHTML=`<div class="tx"><b>${esc(p.namn)}</b><span>${kopl?"Kopla til «"+esc(kopl.namn)+"» på vaktlista":(p.person_id?"Vaktliste-ID "+esc(p.person_id):"Ikkje kopla til vaktlista")} · registrert ${esc(new Date(p.laga).toLocaleDateString("nb-NO"))}</span></div>`;
+      const bt=document.createElement("div"); bt.className="tmbtns";
+      const ok=document.createElement("button"); ok.type="button"; ok.className="btn"; ok.textContent="Godkjenn";
+      ok.onclick=async()=>{ ok.disabled=true; try{ await sb("profiles?id=eq."+p.id,{method:"PATCH",body:{godkjent:true}}); toast(p.namn+" er godkjent ✓"); tmLoad(); }catch(e){ ok.disabled=false; toast(tmErrText(e)); } };
+      const no=document.createElement("button"); no.type="button"; no.className="tmlink"; no.textContent="Avvis";
+      no.onclick=async()=>{ if(no.dataset.sure!=="1"){ no.dataset.sure="1"; no.textContent="Trykk igjen for å avvise"; return; } try{ await sb("profiles?id=eq."+p.id,{method:"DELETE"}); toast("Avvist"); tmLoad(); }catch(e){ toast(tmErrText(e)); } };
+      bt.append(ok,no); c.appendChild(bt); g.appendChild(c); });
+    list.appendChild(g);
+  }
+  const ok=profs.filter(p=>p.godkjent);
+  const per=ok.map(p=>{ const rows=tmRows.filter(r=>r.user_id===p.id);
+    const s=rows.reduce((s,r)=>{ const x=tmSplit(r); s.tot+=x.tot; s.kveld+=x.kveld; s.helg+=x.helg; return s; },{tot:0,kveld:0,helg:0});
+    const plan=tmPlanned(p.person_id,a,b).filter(tmShiftDone); const miss=plan.filter(sh=>!tmMatched(sh, tmRows, p.id));
+    return {p, rows, s, wait:rows.filter(r=>r.status!=="godkjent"), miss}; });
+  const all=per.reduce((t,x)=>t+x.s.tot,0), waitAll=per.flatMap(x=>x.wait);
+  const sc=document.createElement("div"); sc.className="tmsum";
+  sc.innerHTML=`<div><b>${tmFmtH(all)}</b><span>Totalt alle</span></div><div><b>${waitAll.length}</b><span>Ventar på godkjenning</span></div><div><b>${per.reduce((t,x)=>t+x.miss.length,0)}</b><span>Vakter ikkje førte</span></div>`;
+  list.appendChild(sc);
+  if(tmPerson){
+    const x=per.find(q=>q.p.id===tmPerson); if(!x){ tmPerson=null; return tmRenderAdmin(list); }
+    const back=document.createElement("button"); back.type="button"; back.className="ik-back"; back.textContent="‹ Alle tilsette"; back.onclick=()=>{ tmPerson=null; renderTimar(); };
+    list.appendChild(back);
+    const g=document.createElement("div"); g.className="group";
+    const h=document.createElement("div"); h.className="ghead"; h.innerHTML=`<h3>${esc(x.p.namn)}</h3><span class="cnt">${tmFmtH(x.s.tot)}</span>`; g.appendChild(h);
+    if(x.miss.length){ const m=document.createElement("p"); m.className="tmmiss"; m.textContent="Ikkje ført: "+x.miss.map(s=>tmDayLabel(s.dato)+" "+s.fra+"–"+s.til).join(", "); g.appendChild(m); }
+    if(!x.rows.length){ const p=document.createElement("p"); p.className="tmempty"; p.textContent="Ingen timar ført denne månaden."; g.appendChild(p); }
+    x.rows.forEach(r=>g.appendChild(tmRow(r,false))); list.appendChild(g);
+    if(x.wait.length){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=`Godkjenn ${x.wait.length} for ${x.p.namn.split(" ")[0]}`;
+      b.onclick=async()=>{ b.disabled=true; try{ await tmPatchMany(x.wait.map(r=>r.id),{status:"godkjent"}); toast("Godkjent ✓"); tmLoad(); }catch(e){ b.disabled=false; toast(tmErrText(e)); } }; list.appendChild(b); }
+    return;
+  }
+  const g=document.createElement("div"); g.className="ik-list tmtable";
+  per.forEach(x=>{ const r=document.createElement("button"); r.type="button"; r.className="ik-row";
+    const flags=[x.wait.length?`${x.wait.length} ventar`:"", x.miss.length?`<span class="miss">${x.miss.length} ikkje ført</span>`:""].filter(Boolean).join(" · ");
+    r.innerHTML=`<span class="tx"><b>${esc(x.p.namn)}${x.p.rolle==="admin"?" · admin":""}</b><small>Kveld ${tmFmtH(x.s.kveld)} · Helg ${tmFmtH(x.s.helg)}${flags?" · "+flags:""}</small></span><span class="num">${tmFmtH(x.s.tot)}</span>${CHEV}`;
+    r.onclick=()=>{ tmPerson=x.p.id; renderTimar(); window.scrollTo({top:0}); }; g.appendChild(r); });
+  if(!per.length){ const p=document.createElement("p"); p.className="tmempty"; p.textContent="Ingen godkjende tilsette enno."; g.appendChild(p); }
+  list.appendChild(g);
+  const row=document.createElement("div"); row.className="tmbtns";
+  if(waitAll.length){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=`Godkjenn alle (${waitAll.length})`;
+    b.onclick=async()=>{ if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Trykk igjen for å godkjenne alle"; return; } b.disabled=true; try{ await tmPatchMany(waitAll.map(r=>r.id),{status:"godkjent"}); toast("Alle godkjende ✓"); tmLoad(); }catch(e){ b.disabled=false; toast(tmErrText(e)); } }; row.appendChild(b); }
+  const csv=document.createElement("button"); csv.type="button"; csv.className="btn ghost"; csv.textContent="Last ned til lønn (CSV)"; csv.onclick=()=>tmCsv(per);
+  row.appendChild(csv); list.appendChild(row);
+}
+function tmCsv(per){
+  const q=v=>{ v=String(v==null?"":v); return /[";\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  const h=t=>(Math.round(t/60*100)/100).toString().replace(".",",");
+  const lines=[["Namn","Dato","Dag","Frå","Til","Pause (min)","Timar","Kveld (kvardag etter 18)","Laurdag/sundag","Planlagt","Status","Kommentar"].join(";")];
+  per.forEach(x=>x.rows.forEach(r=>{ const s=tmSplit(r); lines.push([x.p.namn, r.dato.split("-").reverse().join("."), DAYNAMES[tmDow(r.dato)-1], tmHM(r.fra), tmHM(r.til), r.pause_min||0, h(s.tot), h(s.kveld), h(s.helg), r.planlagt_fra?tmHM(r.planlagt_fra)+"–"+tmHM(r.planlagt_til):"", r.status, r.kommentar||""].map(q).join(";")); }));
+  lines.push(""); lines.push(["Sum per person","","","","","","Timar","Kveld","Helg"].join(";"));
+  per.forEach(x=>lines.push([x.p.namn,"","","","","",h(x.s.tot),h(x.s.kveld),h(x.s.helg)].map(q).join(";")));
+  const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="timeliste-krambua-"+tmMonth+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
 }
 
 $("lightbox").onclick = ()=>{ $("lightbox").hidden=true; $("lbImg").src=""; };
