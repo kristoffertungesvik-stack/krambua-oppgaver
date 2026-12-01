@@ -4,7 +4,11 @@
    "id": "omx1udqw8cywa",
    "tekst": "First Coffee",
    "namn": "Dagmar Born",
-   "tid": 1795956923241
+   "tid": 1795956923241,
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796109573111
+   }
   },
   {
    "id": "omx1nv4u8fepr",
@@ -119,171 +123,6 @@
    "ean": "4002911857083"
   },
   {
-   "id": "omwte7fhzszy7",
-   "tekst": "Prince Red",
-   "namn": "Dagmar Born",
-   "tid": 1795446025271,
-   "ean": "70114706",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451611883
-   }
-  },
-  {
-   "id": "omwte74hs58rv",
-   "tekst": "Prince White",
-   "namn": "Dagmar Born",
-   "tid": 1795446011008,
-   "ean": "70114737",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451624154
-   }
-  },
-  {
-   "id": "omwte5mszpyaw",
-   "tekst": "Rizla double",
-   "namn": "Dagmar Born",
-   "tid": 1795445941427,
-   "ean": "5410133834338",
-   "bestilt": {
-    "namn": "Amalie Moe Tungesvik",
-    "tid": 1795449958207
-   }
-  },
-  {
-   "id": "omwte2typ8n0a",
-   "tekst": "Tiedemanns rød 3",
-   "namn": "Dagmar Born",
-   "tid": 1795445810737,
-   "ean": "5710840347313",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451618460
-   }
-  },
-  {
-   "id": "omwte1szhvpw5",
-   "tekst": "General Classic No4 Portion",
-   "namn": "Dagmar Born",
-   "tid": 1795445762813,
-   "ean": "7311250082795",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451785582
-   }
-  },
-  {
-   "id": "omwte1jpmilj6",
-   "tekst": "G3 no8 volt Super Strong",
-   "namn": "Dagmar Born",
-   "tid": 1795445750795,
-   "ean": "7311250083310",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451788592
-   }
-  },
-  {
-   "id": "omwte17154o8v",
-   "tekst": "G3 No1 ExStrong",
-   "namn": "Dagmar Born",
-   "tid": 1795445734361,
-   "ean": "7311250083068",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451792157
-   }
-  },
-  {
-   "id": "omwte05b8c3ih",
-   "tekst": "Skruf Super White 65 S6",
-   "namn": "Dagmar Born",
-   "tid": 1795445685476,
-   "ean": "7350139643733",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451797182
-   }
-  },
-  {
-   "id": "omwtdzn59xx2t",
-   "tekst": "Skruf løs S3",
-   "namn": "Dagmar Born",
-   "tid": 1795445661933,
-   "ean": "7330196000601",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451801778
-   }
-  },
-  {
-   "id": "omwtdy20jehrc",
-   "tekst": "Skruf fresh xtra stark white slim",
-   "namn": "Dagmar Born",
-   "tid": 1795445587891,
-   "ean": "7330196001042",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451804950
-   }
-  },
-  {
-   "id": "omwtdxi4h0nne",
-   "tekst": "Epok no 21 orginal navy 7",
-   "namn": "Dagmar Born",
-   "tid": 1795445562113,
-   "ean": "5715345038759",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451808258
-   }
-  },
-  {
-   "id": "omwtdwirvltew",
-   "tekst": "Epok No5 Tropic Breeze 2",
-   "namn": "Dagmar Born",
-   "tid": 1795445516299,
-   "ean": "7350126718642",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451810601
-   }
-  },
-  {
-   "id": "omwtdw9pvivzu",
-   "tekst": "Epok No 2 Artc Blue 2",
-   "namn": "Dagmar Born",
-   "tid": 1795445504563,
-   "ean": "7350126718529",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451815673
-   }
-  },
-  {
-   "id": "omwtdvpbteuqx",
-   "tekst": "Epok no1 orgibal blue 4",
-   "namn": "Dagmar Born",
-   "tid": 1795445478138,
-   "ean": "5715345038711",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451818911
-   }
-  },
-  {
-   "id": "omwt6gccdkjru",
-   "tekst": "Energizer AA 4pack",
-   "namn": "Dagmar Born",
-   "tid": 1795433004159,
-   "ean": "7638900437300",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451828147
-   }
-  },
-  {
    "id": "omwt511bzykle",
    "tekst": "Lysnett 90cm",
    "namn": "Dagmar Born",
@@ -305,44 +144,11 @@
    "ean": "5703071019173"
   },
   {
-   "id": "omwoye9rwjvq4",
-   "tekst": "Tec7 hvit",
-   "namn": "Dagmar Born",
-   "tid": 1795177605884,
-   "ean": "5414195532768",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795452810949
-   }
-  },
-  {
-   "id": "omwoydzp46m3h",
-   "tekst": "Relekta 101 Akryl Fugemasse H",
-   "namn": "Dagmar Born",
-   "tid": 1795177592828,
-   "ean": "7090002666055",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795452594001
-   }
-  },
-  {
    "id": "omwosekxu0qif",
    "tekst": "Bonaqua Telemark med kullsyre",
    "namn": "Dagmar Born",
    "tid": 1795167542658,
    "ean": "90492860"
-  },
-  {
-   "id": "omwoseelir0dc",
-   "tekst": "Mønster juice",
-   "namn": "Dagmar Born",
-   "tid": 1795167534438,
-   "ean": "751119",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1795170103398
-   }
   },
   {
    "id": "omwnftfmr9cuj",
@@ -359,17 +165,6 @@
    "ean": "7040110569908"
   },
   {
-   "id": "omwnfrjajrvjj",
-   "tekst": "Snkers 2 pk",
-   "namn": "Dagmar Born",
-   "tid": 1795085845868,
-   "ean": "5900951310973",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795452606910
-   }
-  },
-  {
    "id": "omwm48o2qz4vl",
    "tekst": "shell helix ultra 5w-40",
    "namn": "Dagmar Born",
@@ -382,16 +177,6 @@
    "namn": "Dagmar Born",
    "tid": 1794405041860,
    "ean": "5011987047365"
-  },
-  {
-   "id": "omwc54x42cycg",
-   "tekst": "Hatting pølsebrø",
-   "namn": "Dagmar Born",
-   "tid": 1794402866595,
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451836361
-   }
   },
   {
    "id": "omwapm4gzeq7p",
@@ -420,17 +205,6 @@
    "namn": "Dagmar Born",
    "tid": 1793959425089,
    "ean": "5412386062681"
-  },
-  {
-   "id": "omw4secg8szxd",
-   "tekst": "Plastbøtte 10L",
-   "namn": "Dagmar Born",
-   "tid": 1793958208137,
-   "ean": "7311041083703",
-   "bestilt": {
-    "namn": "Anita Moe Tungesvik",
-    "tid": 1795451841158
-   }
   },
   {
    "id": "omv9p40nos9el",
