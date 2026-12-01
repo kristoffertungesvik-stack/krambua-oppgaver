@@ -96,7 +96,11 @@
    "id": "omwxj8u3inony",
    "tekst": "Hamburger brø",
    "namn": "Dagmar Born",
-   "tid": 1795696353630
+   "tid": 1795696353630,
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796158554830
+   }
   },
   {
    "id": "omwxj3shd2mx0",
