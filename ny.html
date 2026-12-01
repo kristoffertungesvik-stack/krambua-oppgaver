@@ -387,6 +387,8 @@ a.ik-row{text-decoration:none;box-sizing:border-box}
 .bfield{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:.5px solid var(--sep)}
 .bfield input{font-weight:600!important}
 .bfield .del{align-self:flex-end;font:inherit;font-size:14px;color:#d70015;background:none;border:none;cursor:pointer}
+.ed-mhead{margin:6px 0 -6px 16px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.ik-row .lt.sal{font-size:12px}
 /* ---------- bestilling ---------- */
 .oform{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--cell);border-radius:16px;padding:12px}
 .scanbtn{display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:12px;padding:0 14px;background:rgba(0,122,255,.10);color:var(--accent);cursor:pointer}
@@ -743,7 +745,7 @@ $("vWeek").onclick=()=>setView("week");
 $("vOrder").onclick=()=>setView("bestill");
 $("vIK").onclick=()=>{ ikSec=null; setView("ik"); };
 $("vVask").onclick=()=>{ vaskSec=null; vaskQuery=""; vaskEdit=null; vaskTried=false; const r=$("vaskRoot"); if(r) r.remove(); setView("vask"); };
-$("vEdit").onclick=()=>{ editorBuilt=false; draft=null; setView("edit"); };
+$("vEdit").onclick=()=>{ editorBuilt=false; draft=null; edSec=null; setView("edit"); };
 $("wkPrev").onclick=()=>{weekOffset--; setView("week");};
 $("wkNext").onclick=()=>{weekOffset++; setView("week");};
 
@@ -1282,7 +1284,7 @@ function reportCard(){
   b.onclick=async()=>{ if(!fi.value||!ti.value||fi.value>ti.value){ msg.textContent="Vel ein gyldig periode."; return; }
     b.disabled=true; msg.textContent="Hentar avkryssingar …";
     try{ const rows=await collectReport(fi.value, ti.value, cb.checked, n=>{ msg.textContent=`Hentar avkryssingar … (${n})`; }); msg.textContent="Hentar temperaturar og avvik …";
-      let extra=""; try{ const [tl,av]=await Promise.all([collectTemps(fi.value,ti.value), collectAvvik(fi.value,ti.value)]); extra=extraReportHTML(tl,av); }catch(e){}
+      let extra=""; try{ const [tl,av]=await Promise.all([TEMP_ON?collectTemps(fi.value,ti.value):Promise.resolve(null), collectAvvik(fi.value,ti.value)]); extra=extraReportHTML(tl,av); }catch(e){}
       msg.textContent=""; showReport(rows, fi.value, ti.value, cb.checked, extra); }
     catch(e){ msg.textContent="Fekk ikkje henta loggen. Sjekk nettet og prøv igjen."; }
     b.disabled=false; };
@@ -1941,6 +1943,8 @@ function makeDraft(){
   draft = {0: clone(DAILY.tasks)};
   for(let d=1; d<=7; d++) draft[d] = clone((WEEK[d] && WEEK[d].tasks) || []);
 }
+let edSec=null;   // null = menyen, elles "melding", 0–7 (dagar), "tlf", "temp"
+function edOpen(k){ edSec=k; renderEditor(); window.scrollTo({top:0}); }
 function renderEditor(){
   if(!draft) makeDraft();
   editorBuilt = true;
@@ -1948,16 +1952,51 @@ function renderEditor(){
   $("progBox").hidden = true; $("note").hidden = true;
   const list=$("list"); list.innerHTML="";
   const intro=document.createElement("p"); intro.className="sub"; intro.style.margin="0";
-  intro.textContent="Endre tekst, flytt med pilene, slett med ✕ eller legg til nye. Trykk på merkelappen under ei oppgåve for å velje Alltid, Dagvakt eller Kveldsvakt. Trykk Lagre når du er ferdig. Endringane kjem ut til alle innan eitt minutt.";
-  list.appendChild(intro);
   if(draft.melding===undefined) draft.melding = (MELDING===null ? DEFAULT_TIP : MELDING);
+  const groups=[[0,"Kvar dag"],[1,"Måndag"],[2,"Tysdag"],[3,"Onsdag"],[4,"Torsdag"],[5,"Fredag"],[6,"Laurdag"],[7,"Sundag"]];
+  const saveBar=()=>{ const bar=document.createElement("div"); bar.className="ed-bar";
+    const save=document.createElement("button"); save.type="button"; save.className="btn"; save.textContent="Lagre endringar";
+    const cancel=document.createElement("button"); cancel.type="button"; cancel.className="btn ghost"; cancel.textContent=dirty?"Forkast endringar":"Lukk";
+    const msg=document.createElement("span"); msg.id="edMsg"; msg.className="sub";
+    save.onclick=()=>saveTasks(save,msg);
+    cancel.onclick=()=>{ draft=null; dirty=false; edSec=null; setView("today"); };
+    bar.append(save,cancel,msg); return bar; };
+  if(edSec===null){
+    intro.textContent="Vel kva du vil endre."+(dirty?" Du har endringar som ikkje er lagra – trykk «Lagre endringar» nedst.":"");
+    list.appendChild(intro);
+    const g1=document.createElement("div"); g1.className="ik-list";
+    const short=t=>{ t=(t||"").trim().split("\n")[0]; return t ? (t.length>60 ? t.slice(0,59)+"…" : t) : "Tomt – ingen beskjed blir vist"; };
+    g1.appendChild(ikRowEl("✎","kasse","Beskjed på «I dag»", short(draft.melding), ()=>edOpen("melding")));
+    list.appendChild(g1);
+    const hd=document.createElement("h3"); hd.className="ed-mhead"; hd.textContent="Oppgåver"; list.appendChild(hd);
+    const g2=document.createElement("div"); g2.className="ik-list";
+    const td=today().dow;
+    groups.forEach(([k,label])=>{ const n=draft[k].filter(t=>(t.t||"").trim()).length; const v=draft[k].filter(t=>t.viktig).length;
+      g2.appendChild(ikRowEl(k===0?"★":label.slice(0,2), k===0?"":"sal", label+(k===td?" · i dag":""), n+(n===1?" oppgåve":" oppgåver")+(v?` · ${v} viktig`:""), ()=>edOpen(k))); });
+    list.appendChild(g2);
+    const hd2=document.createElement("h3"); hd2.className="ed-mhead"; hd2.textContent="Anna"; list.appendChild(hd2);
+    const g3=document.createElement("div"); g3.className="ik-list";
+    g3.appendChild(ikRowEl("☎","tel","Telefonliste","Namn, nummer og kven som er tilsette", ()=>edOpen("tlf")));
+    if(TEMP_ON) g3.appendChild(ikRowEl("🌡","maling","Temperatur – kjøl og frys","Skapa som skal loggast", ()=>edOpen("temp")));
+    list.appendChild(g3);
+    list.appendChild(saveBar());
+    const keyBtn=document.createElement("button"); keyBtn.type="button"; keyBtn.className="btn ghost"; keyBtn.textContent="Byt nøkkel"; keyBtn.style.marginTop="4px";
+    keyBtn.onclick=()=>{ forceSetup=true; showSetup(); window.scrollTo({top:0,behavior:"smooth"}); $("keyInput").focus(); };
+    list.appendChild(keyBtn);
+    return;
+  }
+  const back=document.createElement("button"); back.type="button"; back.className="ik-back"; back.textContent="‹ Rediger";
+  back.onclick=()=>edOpen(null); list.appendChild(back);
+  if(typeof edSec==="number"){ intro.textContent="Endre tekst, flytt med pilene, slett med ✕ eller legg til nye. Trykk på merkelappen for å velje Alltid, Dagvakt eller Kveldsvakt. Trykk Lagre når du er ferdig."; list.appendChild(intro); }
+  if(edSec==="melding"){
   const mbox=document.createElement("section"); mbox.className="ed-day";
   const mh=document.createElement("h2"); mh.textContent="Tekst øvst under «I dag»"; mbox.appendChild(mh);
   const ma=document.createElement("textarea"); ma.id="edMelding"; ma.className="ed-msg"; ma.rows=3; ma.value=draft.melding; ma.placeholder="Skriv ein beskjed til dei tilsette (la stå tomt for å skjule)";
   ma.oninput=()=>{ draft.melding=ma.value; dirty=true; };
   mbox.appendChild(ma); list.appendChild(mbox);
-  const groups=[[0,"Kvar dag"],[1,"Måndag"],[2,"Tysdag"],[3,"Onsdag"],[4,"Torsdag"],[5,"Fredag"],[6,"Laurdag"],[7,"Sundag"]];
+  }
   for(const [k,label] of groups){
+    if(k!==edSec) continue;
     const box=document.createElement("section"); box.className="ed-day";
     const h=document.createElement("h2"); h.textContent=label; box.appendChild(h);
     draft[k].forEach((task,i)=>{
@@ -1989,17 +2028,9 @@ function renderEditor(){
     add.onclick=()=>{ draft[k].push({id:"t"+Date.now().toString(36), t:"", s:""}); dirty=true; renderEditor(); const inp=document.getElementById(`ed-${k}-${draft[k].length-1}-t`); if(inp) inp.focus(); };
     box.appendChild(add); list.appendChild(box);
   }
-  list.appendChild(contactEditor());
-  list.appendChild(unitEditor());
-  const bar=document.createElement("div"); bar.className="ed-bar";
-  const save=document.createElement("button"); save.type="button"; save.className="btn"; save.textContent="Lagre endringar";
-  const cancel=document.createElement("button"); cancel.type="button"; cancel.className="btn ghost"; cancel.textContent="Avbryt";
-  const msg=document.createElement("span"); msg.id="edMsg"; msg.className="sub";
-  save.onclick=()=>saveTasks(save,msg);
-  cancel.onclick=()=>{ draft=null; dirty=false; setView("today"); };
-  const keyBtn=document.createElement("button"); keyBtn.type="button"; keyBtn.className="btn ghost"; keyBtn.textContent="Byt nøkkel";
-  keyBtn.onclick=()=>{ forceSetup=true; showSetup(); window.scrollTo({top:0,behavior:"smooth"}); $("keyInput").focus(); };
-  bar.append(save,cancel,keyBtn,msg); list.appendChild(bar);
+  if(edSec==="tlf"){ list.appendChild(contactEditor()); return; }
+  if(edSec==="temp"){ if(TEMP_ON) list.appendChild(unitEditor()); return; }
+  list.appendChild(saveBar());
 }
 async function saveTasks(btn,msg){
   const clean = arr => arr.map(x=>({id:x.id, t:(x.t||"").trim(), ...(x.s && x.s.trim() ? {s:x.s.trim()} : {}), ...(x.viktig ? {viktig:true} : {}), ...(x.vakt==="dag"||x.vakt==="kveld" ? {vakt:x.vakt} : {}), ...(typeof x.reinhald==="boolean" ? {reinhald:x.reinhald} : {})})).filter(x=>x.t);
@@ -2012,7 +2043,7 @@ async function saveTasks(btn,msg){
       const body={message:"Oppgåvelista endra", content:b64enc(JSON.stringify({daily:newDaily, week:newWeek, melding:(draft.melding||"").trim()},null,1))};
       if(tasksSha) body.sha=tasksSha;
       const r=await fetch(API+"oppgaver.json",{method:"PUT",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify(body)});
-      if(r.ok){ const j=await r.json(); tasksSha=j.content.sha; tasksEtag=null; DAILY=newDaily; WEEK=newWeek; MELDING=(draft.melding||"").trim(); dirty=false; draft=null; msg.textContent="Lagra."; setView("today"); return; }
+      if(r.ok){ const j=await r.json(); tasksSha=j.content.sha; tasksEtag=null; DAILY=newDaily; WEEK=newWeek; MELDING=(draft.melding||"").trim(); dirty=false; draft=null; edSec=null; msg.textContent="Lagra."; renderEditor(); toast("Lagra ✓ – ute hos alle innan eitt minutt"); window.scrollTo({top:0}); return; }
       if(r.status===409||r.status===422){ const g=await fetch(API+"oppgaver.json?t="+Date.now(),{headers:headers(),cache:"no-store"}); if(g.ok){ tasksSha=(await g.json()).sha; } continue; }
       throw new Error(r.status);
     }
@@ -2177,6 +2208,7 @@ async function mapLimit(arr, n, fn){ const out=new Array(arr.length); let i=0; a
 function nowHM(){ return new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()); }
 
 // ==== Temperaturlogg ====
+const TEMP_ON=true;
 const DEFAULT_UNITS=[{id:"kjol1",namn:"Kjøleskap",type:"kjol",maks:4},{id:"frys1",namn:"Fryseskap",type:"frys",maks:-18}];
 let UNITS=null, TEMPLOG=null, tempMonth=null, tempLoading=false;
 function tempPath(month){ return "temp/"+month+".json"; }
@@ -2307,8 +2339,9 @@ function fmtWhenShort(ms){ const d=new Date(ms); const dd=new Intl.DateTimeForma
 // Kortet på «I dag»: temperatur + meld avvik
 function quickCard(){
   if(!TOKEN) return null;
-  if(!UNITS || !TEMPLOG || tempMonth!==today().date.slice(0,7)){ loadTemp(); }
   const c=document.createElement("div"); c.className="qcard";
+  if(!TEMP_ON){ c.style.gridTemplateColumns="1fr"; const ab=document.createElement("button"); ab.type="button"; ab.className="qbtn"; ab.innerHTML='<span class="qi">⚠️</span><span class="qt"><b>Meld avvik</b><small>Noko som ikkje er som det skal? Trykk her</small></span>'; ab.onclick=openAvvikSheet; c.appendChild(ab); return c; }
+  if(!UNITS || !TEMPLOG || tempMonth!==today().date.slice(0,7)){ loadTemp(); }
   const st=tempStatus();
   const tb=document.createElement("button"); tb.type="button"; tb.className="qbtn";
   let cls="", line="Hentar …";
@@ -2369,11 +2402,11 @@ async function collectAvvik(from, to){
 }
 function extraReportHTML(temps, avs){
   let h='';
-  h+='<h2>Temperaturlogg</h2>';
+  if(temps){ h+='<h2>Temperaturlogg</h2>';
   if(!temps.length) h+='<p class="rnone">Ingen temperaturar er logga i appen i denne perioden.</p>';
   else{ h+='<table><thead><tr><th>Dato</th><th>Kl.</th><th>Eining</th><th>Temp.</th><th>Grense</th><th>Logga av</th><th>Merknad</th></tr></thead><tbody>';
     temps.forEach(x=>{ h+='<tr'+(x.ok?'':' style="background:#fff1f0"')+'><td>'+esc(x.dato.split("-").reverse().join("."))+'</td><td>'+esc(fmtClock(x.tid))+'</td><td>'+esc(x.namn)+'</td><td class="n">'+esc(fmtTemp(x.verdi))+'</td><td class="n">'+esc(fmtTemp(x.maks))+'</td><td>'+esc(x.av||"")+'</td><td>'+(x.ok?'OK':'<b>For høg</b>'+(x.tiltak?' – '+esc(x.tiltak):''))+'</td></tr>'; });
-    h+='</tbody></table>'; }
+    h+='</tbody></table>'; } }
   h+='<h2>Avvik</h2>';
   if(!avs.length) h+='<p class="rnone">Ingen avvik er melde i denne perioden.</p>';
   else{ h+='<table><thead><tr><th>Dato</th><th>Kategori</th><th>Kva skjedde</th><th>Strakstiltak</th><th>Status</th></tr></thead><tbody>';
