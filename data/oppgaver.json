@@ -221,12 +221,26 @@
    "tasks": [
     {
      "id": "tmw0cefq7",
-     "t": "Vaske over gulvet ute under tak"
+     "t": "Vaske/koste over gulvet ute under tak"
     },
     {
      "id": "tmw0cex4w",
      "t": "Fylle på varer, ta ting frå lager på plass i hyllene",
      "s": "Hugs dei nye varene bakerst"
+    },
+    {
+     "id": "tmx4d5mfr",
+     "t": "Vaske inni kjøleskap i kjøkkenavdelinga",
+     "s": "Vask kjøleskapet under salatbaren",
+     "vakt": "dag",
+     "reinhald": true
+    },
+    {
+     "id": "tmx4d6bm8",
+     "t": "Vaske inni skapa i kjøkkenavdeling",
+     "s": "Vask inni skapa under vasken og steikeplatene. vask og veggen under om mogleg.",
+     "vakt": "dag",
+     "reinhald": true
     }
    ]
   },
