@@ -68,8 +68,9 @@
    },
    {
     "id": "tmv0k9u2n",
-    "t": "VIKTIG! Sjekk uteområde (under tak) før du går heim",
+    "t": "Sjekk uteområde (under tak) før du går heim",
     "s": "Vask borda, kost gulvet, skru av lampar.",
+    "viktig": true,
     "vakt": "kveld"
    },
    {
@@ -139,7 +140,8 @@
    {
     "id": "tmupnirxo",
     "t": "Skriv opp varer me må eller bør bestille",
-    "s": "Bruk fana «Bestill» – skann strekkoden eller skriv inn varenamnet."
+    "s": "Bruk fana «Bestill» – skann strekkoden eller skriv inn varenamnet.",
+    "viktig": true
    },
    {
     "id": "tmupnlchj",
