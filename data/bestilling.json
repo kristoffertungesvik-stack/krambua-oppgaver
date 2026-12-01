@@ -73,7 +73,11 @@
    "tekst": "Petterøe`s Lys Blå",
    "namn": "Dagmar Born",
    "tid": 1795703893449,
-   "ean": "7090018952784"
+   "ean": "7090018952784",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796158549908
+   }
   },
   {
    "id": "omwxlnfujmagh",
