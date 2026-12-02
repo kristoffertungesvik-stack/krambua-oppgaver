@@ -55,12 +55,20 @@ async function main() {
     // Køyringa startar nokre minutt før; vent til rett klokkeslett.
     const wait = (mins(slot) - mins(now.hm)) * 60000;
     if (wait > 0 && wait < 10 * 60000) { console.log(`Ventar ${Math.round(wait / 1000)} s til ${slot}`); await new Promise(r => setTimeout(r, wait)); }
-    if (mins(now.hm) - mins(slot) > 75) return console.log("For seint (GitHub-forseinking) – sender ikkje.");
+    const diff = mins(now.hm) - mins(slot);
+    if (diff < -10) return console.log(`For tidleg: klokka er ${now.hm}, varselet gjeld ${slot} – sender ikkje.`);
+    if (diff > 75) return console.log("For seint (GitHub-forseinking) – sender ikkje.");
   }
 
   webpush.setVapidDetails("mailto:krissi0507@icloud.com", process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   const subsDir = path.join(DATA, "push");
-  const subs = fs.existsSync(subsDir) ? fs.readdirSync(subsDir).filter(f => f.endsWith(".json")).map(f => ({ f: path.join(subsDir, f), ...readJSON(path.join(subsDir, f)) })).filter(s => s.sub && s.id) : [];
+  const all = fs.existsSync(subsDir) ? fs.readdirSync(subsDir).filter(f => f.endsWith(".json")).map(f => ({ f: path.join(subsDir, f), ...readJSON(path.join(subsDir, f)) })).filter(s => s.sub && s.id) : [];
+  // Same telefon kan ha vore registrert på fleire personar (t.d. etter å ha bytt profil). Berre den nyaste gjeld.
+  const byEndpoint = new Map(); const stale = [];
+  for (const s of all) { const k = s.sub.endpoint; const o = byEndpoint.get(k);
+    if (!o) byEndpoint.set(k, s); else if ((s.laga || "") > (o.laga || "")) { stale.push(o); byEndpoint.set(k, s); } else stale.push(s); }
+  const subs = [...byEndpoint.values()];
+  for (const s of stale) { console.log("Fjernar gammal registrering:", path.basename(s.f)); try { fs.unlinkSync(s.f); } catch {} }
 
   let targets, payload;
   if (testId) {
@@ -79,7 +87,7 @@ async function main() {
     console.log(`${now.date} ${slot}: på vakt ${[...onShift].join(", ") || "ingen"} · ${n} att · ${targets.length} einingar`);
   }
 
-  let gone = 0;
+  let gone = stale.length;
   // Send til alle samtidig, med tidsgrense, så éin telefon som ikkje svarar ikkje stoppar resten.
   await Promise.all(targets.map(async s => {
     try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 3600, urgency: "high", timeout: 15000 }); console.log("Sendt til", s.id, path.basename(s.f)); }
@@ -90,7 +98,7 @@ async function main() {
   }));
   if (gone) {
     execSync('git config user.name "Krambua-varsel" && git config user.email "varsel@users.noreply.github.com"');
-    try { execSync(`git add -A ${subsDir} && git commit -m "Fjerna ${gone} utgått(e) varsel-abonnement" && (git push || (git pull --rebase && git push))`, { stdio: "inherit" }); }
+    try { execSync(`git add -A ${subsDir} && git commit -m "Rydda ${gone} gamle/utgåtte varsel-registreringar" && (git push || (git pull --rebase && git push))`, { stdio: "inherit" }); }
     catch (e) { console.log("Klarte ikkje å lagre oppryddinga – prøver igjen neste gong."); }
   }
 }
