@@ -164,6 +164,27 @@
    "utstyr": "",
    "steg": [],
    "merknad": ""
+  },
+  {
+   "id": "vask-mx63i72k",
+   "namn": "Kaffiemaskin",
+   "merke": "Mån",
+   "ofte": "Vask med tabelett ein gong månden. Skylle med vatn kvar veke",
+   "middel": "Klortabelett",
+   "utstyr": "Klortabelett og isboks",
+   "steg": [
+    "Vask av kaffimaskina",
+    "Opne lokket på toppen av kaffimaskina. Der finn du ein liten oransje dings.",
+    "Ta ut den oransje dingsen og set han inn i det kvite holet på maskindøra.",
+    "Vent i ca. 1 minutt.",
+    "Trykk på den oransje knappen i døra til det står «Programmering» på skjermen.",
+    "Trykk på knapp nr. 4, deretter på knapp nr. 8.",
+    "Legg rensetabletten i skåla som blir fylt med vatn.",
+    "Trykk på knapp nr. 10.",
+    "Vent til tabletten er oppløyst og vaskeprogrammet er ferdig. Dette tek ca. 6 minutt.",
+    "Lukk døra og heng den oransje dingsen tilbake på plass i lokket."
+   ],
+   "merknad": "Bruk pensel til å \"koste\" ned støv og små kaffie restar, vask over med klut."
   }
  ]
 }
