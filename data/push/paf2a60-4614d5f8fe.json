@@ -1,0 +1,12 @@
+{
+ "id": "paf2a60",
+ "sub": {
+  "endpoint": "https://fcm.googleapis.com/fcm/send/eRm7ZjPsuN8:APA91bEityu1im4ULdG7Hh0jYtTdsEk7xsaoPzdHDKn-vtDXpaSOv0bABeBIVBODmmeY_DWHPJ4GQSB1Sqcc8Xi8nnvBABknKgoofLN69QWpsNszZbsOWY6ttDpT6lUV3VUesuK0qsZT",
+  "expirationTime": null,
+  "keys": {
+   "p256dh": "BCa2Nuz8nurm5HpyFfnhmb2eI7tJ0Suk-Bz2Ng7bCZNzaRLRWyv1WqMuxhfggc8tgPL4JpKwSX8xpMwCYSI_o2g",
+   "auth": "TDskC3-svUnCQiqkGo8xsg"
+  }
+ },
+ "laga": "2026-12-03T09:41:13.278Z"
+}
