@@ -174,7 +174,11 @@
    "tekst": "Musefelle 2pk",
    "namn": "Amalie Moe Tungesvik",
    "tid": 1795194238398,
-   "ean": "5703071019173"
+   "ean": "5703071019173",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796298870578
+   }
   },
   {
    "id": "omwosekxu0qif",
