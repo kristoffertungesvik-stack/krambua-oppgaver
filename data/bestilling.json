@@ -217,7 +217,11 @@
    "tekst": "Helix Ultra 5w-30 1L",
    "namn": "Dagmar Born",
    "tid": 1794405041860,
-   "ean": "5011987047365"
+   "ean": "5011987047365",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796298877898
+   }
   },
   {
    "id": "omwapm4gzeq7p",
