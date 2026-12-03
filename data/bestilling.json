@@ -206,7 +206,11 @@
    "tekst": "shell helix ultra 5w-40",
    "namn": "Dagmar Born",
    "tid": 1795006023650,
-   "ean": "5011987062924"
+   "ean": "5011987062924",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796298876754
+   }
   },
   {
    "id": "omwc6fjk43ghw",
