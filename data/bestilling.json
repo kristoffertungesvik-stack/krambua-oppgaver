@@ -10,7 +10,11 @@
    "id": "omx9411436k5z",
    "tekst": "Kebabsaus medium",
    "namn": "Vetle Gunleiksrud",
-   "tid": 1796396389347
+   "tid": 1796396389347,
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796638841368
+   }
   },
   {
    "id": "omx90kgzklyrz",
@@ -48,26 +52,6 @@
    "ean": "5000112637397"
   },
   {
-   "id": "omx1udqw8cywa",
-   "tekst": "First Coffee",
-   "namn": "Dagmar Born",
-   "tid": 1795956923241,
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796109573111
-   }
-  },
-  {
-   "id": "omx1nv4u8fepr",
-   "tekst": "Ostepølse fryst",
-   "namn": "Dagmar Born",
-   "tid": 1795945977152,
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796038868971
-   }
-  },
-  {
    "id": "omwyycm2ulnbp",
    "tekst": "Fritidsparafin 4L",
    "namn": "Dagmar Born",
@@ -102,17 +86,6 @@
    "tid": 1795776463099
   },
   {
-   "id": "omwxnqfuwf78j",
-   "tekst": "Petterøe`s Lys Blå",
-   "namn": "Dagmar Born",
-   "tid": 1795703893449,
-   "ean": "7090018952784",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796158549908
-   }
-  },
-  {
    "id": "omwxlnfujmagh",
    "tekst": "Kabestrips 300mm",
    "namn": "Dagmar Born",
@@ -124,27 +97,6 @@
    "namn": "Dagmar Born",
    "tid": 1795700329885,
    "ean": "5708614633762"
-  },
-  {
-   "id": "omwxj8u3inony",
-   "tekst": "Hamburger brø",
-   "namn": "Dagmar Born",
-   "tid": 1795696353630,
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796158554830
-   }
-  },
-  {
-   "id": "omwxj3shd2mx0",
-   "tekst": "Stabburet Hamburger orginal",
-   "namn": "Dagmar Born",
-   "tid": 1795696118257,
-   "ean": "7039019942301",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796158566263
-   }
   },
   {
    "id": "omwxiy97pw4hb",
