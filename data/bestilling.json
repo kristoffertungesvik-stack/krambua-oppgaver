@@ -32,7 +32,11 @@
    "tekst": "Skruf Super White No54 Fresh",
    "namn": "Dagmar Born",
    "tid": 1796387889121,
-   "ean": "7330196002339"
+   "ean": "7330196002339",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1796638873329
+   }
   },
   {
    "id": "omx6359y8zmyv",
