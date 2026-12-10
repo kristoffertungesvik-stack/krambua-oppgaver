@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "omxhd6yycxaj7",
+   "tekst": "Strygestivelse 300ml",
+   "namn": "Dagmar Born",
+   "tid": 1796895512437,
+   "ean": "5701098009825"
+  },
+  {
    "id": "omx97wfvsoiyg",
    "tekst": "Belleman sliver og gold",
    "namn": "Vetle Gunleiksrud",
@@ -140,17 +147,6 @@
    "ean": "5709386712358"
   },
   {
-   "id": "omwp8ari6y6pa",
-   "tekst": "Musefelle 2pk",
-   "namn": "Amalie Moe Tungesvik",
-   "tid": 1795194238398,
-   "ean": "5703071019173",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796298870578
-   }
-  },
-  {
    "id": "omwosekxu0qif",
    "tekst": "Bonaqua Telemark med kullsyre",
    "namn": "Dagmar Born",
@@ -174,28 +170,6 @@
    "namn": "Dagmar Born",
    "tid": 1795085862193,
    "ean": "7040110569908"
-  },
-  {
-   "id": "omwm48o2qz4vl",
-   "tekst": "shell helix ultra 5w-40",
-   "namn": "Dagmar Born",
-   "tid": 1795006023650,
-   "ean": "5011987062924",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796298876754
-   }
-  },
-  {
-   "id": "omwc6fjk43ghw",
-   "tekst": "Helix Ultra 5w-30 1L",
-   "namn": "Dagmar Born",
-   "tid": 1794405041860,
-   "ean": "5011987047365",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1796298877898
-   }
   },
   {
    "id": "omw9c36uk995z",
