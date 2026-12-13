@@ -1,0 +1,12 @@
+{
+ "id": "p5b2acd",
+ "sub": {
+  "endpoint": "https://web.push.apple.com/QFuE7GA6vf8ZcRQoqjTVCGl2MVeGGvmL9xylIzTYIpm8qUqJiYCmH0nFz831w59aDzHiGsUCuyBvASk5O8YLe77Yj96b0kprWfR7Bkw8aFsfzc8Sl9wkFmYSUmYd_XIrM9k4e3q3aKy_azvGjuhA5WO3sLWCyhDmpTb-bGoaSkU",
+  "expirationTime": null,
+  "keys": {
+   "p256dh": "BL8bzLKI3Q_LUh7bZ97NCMyHsZGNgKjJaxwtrqalLa7cb9ulaawMa8ZsUURyaRpZ_zYmltcwyHbc5pAgGaMOgAI",
+   "auth": "PR8QVNilvvKqcWqDIblG5w"
+  }
+ },
+ "laga": "2026-12-13T18:03:51.257Z"
+}
