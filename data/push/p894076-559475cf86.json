@@ -1,0 +1,11 @@
+{
+ "id": "p894076",
+ "sub": {
+  "endpoint": "https://web.push.apple.com/QHk-03dAyWLgGeTGedHFHRmfpDBofEV-bIommGrwW3ZXKYxXHffeAp9z2OqLSgPy649t5sUC5KSs3XBtxxIvvxYXEEJuKxVUeUXXeWzXGNgyy3wHFzKAslAzROFqfpbzKHDm-mXcpOP0EpPA4Aj9ss5I4yOPmEGbLQkjPMnxN5I",
+  "keys": {
+   "p256dh": "BOmDEL7JhqzRYJZSmS4lAcD6BNPg9stWMMI8dI37_ry8Cub9SnxOM4DHRJAgCA0nTRC47-RkpUq5xYXwVsfL8Uw",
+   "auth": "jS3YOSqqvlOlVseYQEdxlA"
+  }
+ },
+ "laga": "2026-12-13T18:05:29.412Z"
+}
