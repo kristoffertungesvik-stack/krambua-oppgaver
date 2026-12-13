@@ -6,6 +6,7 @@ import webpush from "web-push";
 
 const TZ = "Europe/Oslo";
 const APP_URL = "https://kristoffertungesvik-stack.github.io/krambua-oppgaver/";
+const NY_APP_URL = "https://kristoffertungesvik-stack.github.io/krambua-app-tilsette/";
 const DATA = "data";
 
 // Kvart tidspunkt har to cron-linjer (sommartid/vintertid). Linja som ikkje passar dagens tidssone, gjer ingenting.
@@ -71,7 +72,13 @@ async function main() {
   for (const s of stale) { console.log("Fjernar gammal registrering:", path.basename(s.f)); try { fs.unlinkSync(s.f); } catch {} }
 
   let targets, payload;
-  if (testId) {
+  const tekst = (process.env.TEKST || "").trim();
+  if (tekst && !sched) {
+    const til = testId || "alle";
+    targets = subs.filter(s => til === "alle" || s.id === til);
+    payload = { title: (process.env.TITTEL || "").trim() || "Krambua", body: tekst, url: NY_APP_URL };
+    console.log(`Eigen melding til ${til}: ${targets.length} einingar`);
+  } else if (testId) {
     targets = subs.filter(s => testId === "alle" || s.id === testId);
     payload = { title: "Testvarsel frå Krambua", body: "Varsla verkar! 🎉", url: APP_URL };
   } else {
