@@ -19,6 +19,14 @@ on:
         description: "…eller send eit vanleg varsel no (10:00, 12:00, 16:30 eller 19:00)"
         required: false
         default: ""
+      tittel:
+        description: "Eigen melding: tittel (berre saman med tekst under)"
+        required: false
+        default: ""
+      tekst:
+        description: "Eigen melding: tekst. Går til dei som står i første feltet («alle» eller ein person-ID)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -40,3 +48,5 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.slot == '' && inputs.test || '' }}
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || '' }}
+          TITTEL: ${{ github.event_name == 'workflow_dispatch' && inputs.tittel || '' }}
+          TEKST: ${{ github.event_name == 'workflow_dispatch' && inputs.tekst || '' }}
