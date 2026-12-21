@@ -5,7 +5,11 @@
    "tekst": "Idun ketschup mini poser",
    "namn": "Dagmar Born",
    "tid": 1797792566621,
-   "ean": "7039010082204"
+   "ean": "7039010082204",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1797853266332
+   }
   },
   {
    "id": "omxt1bcwfktdk",
