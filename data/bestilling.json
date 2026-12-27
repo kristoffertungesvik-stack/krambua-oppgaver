@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "omy64k49nc0ut",
+   "tekst": "Urge 0,5",
+   "namn": "Vetle Gunleiksrud",
+   "tid": 1798392663707,
+   "ean": "7004712636918"
+  },
+  {
    "id": "omy07h65spww7",
    "tekst": "Skruf Super White No52 Fresh",
    "namn": "Dagmar Born",
@@ -41,17 +48,6 @@
    "namn": "Dagmar Born",
    "tid": 1797936749184,
    "ean": "7039317008648"
-  },
-  {
-   "id": "omxw79ye4gyio",
-   "tekst": "Idun ketschup mini poser",
-   "namn": "Dagmar Born",
-   "tid": 1797792566621,
-   "ean": "7039010082204",
-   "bestilt": {
-    "namn": "Kristoffer Moe Tungesvik",
-    "tid": 1797853266332
-   }
   },
   {
    "id": "omxt1bcwfktdk",
