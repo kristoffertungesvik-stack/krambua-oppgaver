@@ -16,7 +16,11 @@
    "tekst": "Soft shake",
    "namn": "Dagmar Born",
    "tid": 1798469850763,
-   "ean": "13212"
+   "ean": "13212",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1798479823575
+   }
   },
   {
    "id": "omy7ehtroghcx",
