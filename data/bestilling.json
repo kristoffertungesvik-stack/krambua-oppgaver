@@ -5,7 +5,11 @@
    "tekst": "Epok no1 orgibal blue 4",
    "namn": "Dagmar Born",
    "tid": 1798470051802,
-   "ean": "5715345038711"
+   "ean": "5715345038711",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1798479821552
+   }
   },
   {
    "id": "omy7eii6jlx3x",
