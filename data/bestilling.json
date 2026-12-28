@@ -52,7 +52,11 @@
    "tekst": "Cheddar",
    "namn": "Dagmar Born",
    "tid": 1798459584035,
-   "ean": "5704025032507"
+   "ean": "5704025032507",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1798479984071
+   }
   },
   {
    "id": "omy78ch1r84xs",
