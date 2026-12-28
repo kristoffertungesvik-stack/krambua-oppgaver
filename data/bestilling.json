@@ -27,7 +27,11 @@
    "tekst": "Safari",
    "namn": "Dagmar Born",
    "tid": 1798469819124,
-   "ean": "7039317005449"
+   "ean": "7039317005449",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1798479825451
+   }
   },
   {
    "id": "omy7ehggnikn4",
