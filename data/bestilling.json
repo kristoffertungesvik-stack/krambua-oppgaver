@@ -150,7 +150,11 @@
    "tekst": "Skruf original white slim S2",
    "namn": "Dagmar Born",
    "tid": 1798034619388,
-   "ean": "7330196000885"
+   "ean": "7330196000885",
+   "bestilt": {
+    "namn": "Kristoffer Moe Tungesvik",
+    "tid": 1798479917070
+   }
   },
   {
    "id": "omxyn31rkfupr",
